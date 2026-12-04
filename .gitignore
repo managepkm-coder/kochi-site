@@ -1,0 +1,7 @@
+# 로컬 도구·백업 — 저장소에 올리지 않음
+.claude/
+backup/
+kochi-site.zip
+Thumbs.db
+.DS_Store
+*.local.md

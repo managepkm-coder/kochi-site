@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<defs>
+<filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="lcd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1d17"/><stop offset="1" stop-color="#06110d"/></linearGradient>
+</defs>
+<defs>
+<linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2f35"/><stop offset="1" stop-color="#16181b"/></linearGradient>
+<linearGradient id="gt" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2b2f35"/><stop offset="1" stop-color="#4a4f58"/></linearGradient>
+<linearGradient id="gs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#15161a"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient>
+</defs>
+<ellipse cx="229" cy="268" rx="106.7" ry="13" fill="#000" opacity=".28" filter="url(#sh)"/>
+<polygon points="132,62 176,32 326,32 282,62" fill="url(#gt)"/>
+<polygon points="282,62 326,32 326,236 282,266" fill="url(#gs)"/>
+<rect x="132" y="62" width="150" height="204" fill="url(#gf)"/>
+<path d="M132 62 H282 L326 32" stroke="rgba(255,255,255,.16)" stroke-width="1.2" fill="none"/>
+<path d="M282 62 V266" stroke="rgba(255,255,255,.16)" stroke-width=".8" opacity=".5" fill="none"/>
+<rect x="148" y="80" width="118" height="42" rx="4" fill="url(#lcd)" stroke="#050607" stroke-width="1.5"/>
+<rect x="151" y="83" width="112" height="36" rx="2" fill="none" stroke="#3bf0a6" stroke-opacity=".12"/>
+<text x="157" y="101.84" font-family="Helvetica, Arial, sans-serif" font-size="13.44" fill="#4cf2b0" font-weight="700">11.8 kWh</text>
+<text x="157" y="114.44" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#2fbf86" >48V · SOC 83%</text>
+<rect x="250" y="92.6" width="3" height="18.900000000000002" fill="#3bf0a6" opacity=".7"/>
+<rect x="255" y="97.64" width="3" height="13.860000000000001" fill="#3bf0a6" opacity=".5"/><text x="148" y="144" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#e9ebee" font-weight="700" letter-spacing="3" text-anchor="start">KOCHI</text><rect x="256" y="154" width="10" height="9" rx="2" fill="#33373d"/><rect x="256" y="167" width="10" height="9" rx="2" fill="#3bf0a6"/><rect x="256" y="180" width="10" height="9" rx="2" fill="#3bf0a6"/><rect x="256" y="193" width="10" height="9" rx="2" fill="#3bf0a6"/><rect x="256" y="206" width="10" height="9" rx="2" fill="#3bf0a6"/><rect x="256" y="219" width="10" height="9" rx="2" fill="#3bf0a6"/><rect x="148" y="160" width="94" height="3.4" rx="1.7" fill="#0b0c0e"/><rect x="148" y="169" width="94" height="3.4" rx="1.7" fill="#0b0c0e"/><rect x="148" y="178" width="94" height="3.4" rx="1.7" fill="#0b0c0e"/><rect x="148" y="187" width="94" height="3.4" rx="1.7" fill="#0b0c0e"/><rect x="148" y="196" width="94" height="3.4" rx="1.7" fill="#0b0c0e"/><rect x="148" y="205" width="94" height="3.4" rx="1.7" fill="#0b0c0e"/><rect x="148" y="214" width="94" height="3.4" rx="1.7" fill="#0b0c0e"/><rect x="148" y="223" width="94" height="3.4" rx="1.7" fill="#0b0c0e"/><text x="148" y="250" font-family="Helvetica, Arial, sans-serif" font-size="7.5" fill="#8a9099" letter-spacing="1.2">48V ESS TOWER</text><rect x="140" y="266" width="22" height="6" rx="1" fill="#0a0a0b"/><rect x="252" y="266" width="22" height="6" rx="1" fill="#0a0a0b"/><g transform="matrix(1 0 0.44 -0.3 132 62)"><rect x="45" y="36" width="60" height="28" rx="8" fill="#0b0c0e"/></g><g transform="matrix(0.44 -0.3 0 1 282 62)"><line x1="20" y1="30" x2="80" y2="30" stroke="#08090a" stroke-width="3.4" stroke-linecap="round"/><line x1="20" y1="48" x2="80" y2="48" stroke="#08090a" stroke-width="3.4" stroke-linecap="round"/><line x1="20" y1="66" x2="80" y2="66" stroke="#08090a" stroke-width="3.4" stroke-linecap="round"/><line x1="20" y1="84" x2="80" y2="84" stroke="#08090a" stroke-width="3.4" stroke-linecap="round"/><line x1="20" y1="102" x2="80" y2="102" stroke="#08090a" stroke-width="3.4" stroke-linecap="round"/><line x1="20" y1="120" x2="80" y2="120" stroke="#08090a" stroke-width="3.4" stroke-linecap="round"/><line x1="20" y1="138" x2="80" y2="138" stroke="#08090a" stroke-width="3.4" stroke-linecap="round"/><line x1="20" y1="156" x2="80" y2="156" stroke="#08090a" stroke-width="3.4" stroke-linecap="round"/><line x1="20" y1="174" x2="80" y2="174" stroke="#08090a" stroke-width="3.4" stroke-linecap="round"/></g></svg>
