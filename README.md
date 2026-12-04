@@ -1,4 +1,4 @@
-# KOCHI — 통합 전원 시스템 랜딩 페이지
+# KOCHI — 인산철 배터리 · 전원 솔루션 랜딩 페이지
 
 순수 HTML/CSS/JS(빌드·의존성 없음)로 만든 반응형 브랜드 홈페이지입니다.
 
@@ -15,7 +15,7 @@ css/style.css           디자인 토큰(:root), 섹션별 스타일, 반응형 
 js/i18n.js              EN / CN 번역 사전 (KR은 HTML 본문이 기본값)
 js/main.js              헤더·드로어·검색·히어로 슬라이더·제품 레일·필터·스크롤 등장·쿠키 설정
 assets/products/*.svg   제품 일러스트 플레이스홀더 (400×300, 실제 사진으로 교체)
-assets/photos/*.jpg     히어로·시나리오·파트너 배경 사진 (Unsplash)
+assets/photos/*.jpg     히어로·솔루션·파트너 배경 사진 (Unsplash)
 deploy/                 수동 업로드 스크립트(deploy.sh) · nginx 설정 예시(nginx-kochi.conf)
 tools/gen-products.js   제품 일러스트 SVG 생성기 (node tools/gen-products.js assets/products)
 serve.js                로컬 미리보기용 정적 서버
@@ -28,14 +28,14 @@ serve.js                로컬 미리보기용 정적 서버
 3. 제품 라인업 — 15개 제품 가로 레일(드래그·스냅·화살표·진행 바) + 분류 필터
 4. 시스템 하이라이트 — 48V / 12V 시스템 구성도(전류 흐름 애니메이션)
 5. 핵심 강점 — 4열 카드
-6. 솔루션 시나리오 — 3열 카드 (태블릿·모바일에서는 가로 스와이프)
+6. 솔루션 — 카드 6개: 골프카트·RV카트 / 트럭 / 지게차 / ESS·UPS / 나트륨 배터리 / 선박 (PC 3열, 태블릿 2열, 모바일 가로 스와이프). 메뉴와 푸터의 솔루션 링크는 각 카드(`#sol-…`)로 이동
 7. 파트너십 CTA
 8. 푸터 — 브랜드 소개, 4개 링크 컬럼, 정책 링크, 쿠키 설정 다이얼로그
 
 ## 교체가 필요한 항목
 
 - **제품 이미지**: `assets/products/` 의 SVG를 같은 이름의 실제 제품 사진(PNG/WebP, 4:3 투명 배경 권장)으로 바꾸고 `index.html`의 확장자만 수정
-- **현장 사진**: `assets/photos/` 의 7장은 Unsplash 사진(상업적 사용 가능, 출처 표기 의무 없음) — 자체 사진으로 교체 권장
+- **현장 사진**: `assets/photos/` 의 10장은 Unsplash 사진(상업적 사용 가능, 출처 표기 의무 없음) — 자체 사진으로 교체 권장
 - **연락처**: `hello@kochi.example`, `partner@kochi.example`, `+82 00-0000-0000` 은 임시값
 - **스펙 수치**: 6.2kW, 11.8kWh, 3-in-1(인버터·충전·MPPT) 등은 제품명 기반 예시 — 실제 사양으로 확인 필요
 - **링크**: 자료실·회사소개는 현재 푸터 컬럼으로 이동, 정책·지원 링크는 `#` — 하위 페이지 제작 시 연결
@@ -71,7 +71,10 @@ HOST=<계정>@<서버> DIR=<사이트 폴더> bash deploy/deploy.sh
 | hero-rv.jpg | https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7 |
 | hero-marine.jpg | https://images.unsplash.com/photo-1567899378494-47b22a2ae96a |
 | hero-offgrid.jpg | https://images.unsplash.com/photo-1517824806704-9040b037703b |
-| scn-rv.jpg | https://images.unsplash.com/photo-1527786356703-4b100091cd2c |
-| scn-marine.jpg | https://images.unsplash.com/photo-1500514966906-fe245eea9344 |
-| scn-cabin.jpg | https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8 |
+| sol-cart.jpg | https://images.unsplash.com/photo-1561251224-e393160cd769 |
+| sol-truck.jpg | https://images.unsplash.com/photo-1766785368863-f2188a8c8b32 |
+| sol-forklift.jpg | https://images.unsplash.com/photo-1645736315000-6f788915923b |
+| sol-ess.jpg | https://images.unsplash.com/photo-1762163516269-3c143e04175c |
+| sol-sodium.jpg | https://images.unsplash.com/photo-1529801877115-8a69a227fcc0 |
+| sol-marine.jpg | https://images.unsplash.com/photo-1568347877321-f8935c7dc5a3 |
 | partner-solar.jpg | https://images.unsplash.com/photo-1613665813446-82a78c468a1d |
