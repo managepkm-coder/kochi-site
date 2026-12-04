@@ -22,6 +22,19 @@
   };
 
   /* ---------------------------------------------------------
+     연락처 채우기 (값은 js/contact.js)
+  --------------------------------------------------------- */
+  const { email, partnerEmail, tel } = window.KOCHI_CONTACT;
+  const mailto = (addr) => (addr ? `mailto:${addr}` : '');
+  const telto = tel ? `tel:${tel.replace(/[^+\d]/g, '')}` : '';
+  if (email) $$('[data-contact="email"]').forEach((a) => { a.href = mailto(email); a.textContent = email; });
+  if (tel) $$('[data-contact="tel"]').forEach((a) => { a.href = telto; a.textContent = tel; });
+  $$('[data-contact-link]').forEach((a) => {
+    const to = mailto((a.dataset.contactLink === 'partner' && partnerEmail) || email) || telto;
+    if (to) a.href = to;
+  });
+
+  /* ---------------------------------------------------------
      i18n (KR / EN / CN)
   --------------------------------------------------------- */
   const DICT = window.KOCHI_I18N || {};

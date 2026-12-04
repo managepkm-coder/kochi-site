@@ -15,7 +15,7 @@
   const status = $('#cfgStatus');
   const result = $('#cfgResult');
   const rowsEl = $('#sheetRows');
-  const supportMail = $('.footer-contact a[href^="mailto:"]').getAttribute('href').slice(7);
+  const supportMail = window.KOCHI_CONTACT.email; // 비어 있으면 메일 버튼은 숨겨져 있다
   let sys = '48v';
 
   /* ---------------------------------------------------------
@@ -93,13 +93,15 @@
     status.classList.toggle('is-ready', ready);
     [saveBtn, mailBtn].forEach((b) => b.setAttribute('aria-disabled', String(!ready)));
 
+    result.hidden = true; // 내용이 바뀌면 앞서 만든 이미지는 감춘다
+
+    if (!supportMail) return;
     const lines = [
       cfg.title,
       ...cfg.groups.map((g) => `- ${g.label}: ${join(g.items.map((i) => i.name)) || t('sheet.noneOpt')}`),
       ...(cfg.note ? ['', `${t('cfg.note')}: ${cfg.note}`] : []),
     ];
     mailBtn.href = `mailto:${supportMail}?subject=${encodeURIComponent(`[KOCHI] ${cfg.title}`)}&body=${encodeURIComponent(lines.join('\r\n'))}`;
-    result.hidden = true; // 내용이 바뀌면 앞서 만든 이미지는 감춘다
   };
 
   /* 필수 항목이 비어 있으면 그 자리로 데려간다 */
@@ -144,6 +146,8 @@
     new Promise((r) => { setTimeout(r, 3000); }),
   ]).catch(() => { /* 글꼴을 못 받아도 기본 글꼴로 그린다 */ });
 
+  const imgFoot = () => t(supportMail ? 'sheet.imgFoot' : 'sheet.foot');
+
   const draw = (cfg, withPics) => {
     const W = 1080, PAD = 64, SCALE = 2, HEAD = 236, TEXT_X = PAD + 176;
     const canvas = document.createElement('canvas');
@@ -154,7 +158,7 @@
     const noteLines = cfg.note ? wrap(ctx, cfg.note, W - PAD * 2) : [];
     const rows = cfg.groups.map((g) => ({ ...g, h: Math.max(148, 62 + Math.max(1, g.items.length) * 44) }));
     ctx.font = font(500, 23);
-    const footLines = wrap(ctx, t('sheet.imgFoot'), W - PAD * 2);
+    const footLines = wrap(ctx, imgFoot(), W - PAD * 2);
     const noteH = noteLines.length ? 84 + noteLines.length * 40 : 0;
     const H = HEAD + 20 + rows.reduce((s, r) => s + r.h, 0) + noteH + 64 + footLines.length * 36 + 14;
 
@@ -235,7 +239,7 @@
 
   const save = async () => {
     const cfg = read();
-    await loadFonts([cfg.title, cfg.note, t('cfg.note'), t('sheet.imgFoot'), t('sheet.noneOpt'), 'KOCHI', ...cfg.groups.flatMap((g) => [g.label, ...g.items.map((i) => i.name)])].join(''));
+    await loadFonts([cfg.title, cfg.note, t('cfg.note'), imgFoot(), t('sheet.noneOpt'), 'KOCHI', ...cfg.groups.flatMap((g) => [g.label, ...g.items.map((i) => i.name)])].join(''));
     await Promise.all(cfg.groups.flatMap((g) => g.items).map((i) => i.img.decode().catch(() => { /* 그림이 없어도 글은 저장한다 */ })));
     let canvas;
     let url;
@@ -299,7 +303,7 @@
   --------------------------------------------------------- */
   const openHash = (hash, smooth) => {
     const key = hash.slice(1);
-    const behavior = smooth && !reduced ? 'smooth' : 'auto';
+    const behavior = smooth && !reduced ? 'smooth' : 'instant'; // 'auto' 는 css 의 scroll-behavior: smooth 를 따라가 느리다
     if (tabs.some((b) => b.dataset.sys === key)) {
       setSys(key);
       $('.cfg-tabs').scrollIntoView({ behavior, block: 'start' });

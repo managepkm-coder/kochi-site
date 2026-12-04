@@ -569,6 +569,11 @@ html[lang="en"] .hero-title { max-width: 14em; letter-spacing: -.03em; }
   background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0c0e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 11px no-repeat;
 }
 .partner-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.partner-soon { margin-top: 22px; font-size: 14.5px; color: rgba(255, 255, 255, .74); }
+
+/* 연락처가 있을 때와 없을 때 (js/contact.js 가 html 에 붙이는 표시를 따른다) */
+html:not(.has-email) .if-email, html.has-email .if-no-email, html:not(.has-tel) .if-tel,
+html:not(.has-contact) .if-contact, html.has-contact .if-no-contact { display: none !important; }
 
 /* =========================================================
    FOOTER

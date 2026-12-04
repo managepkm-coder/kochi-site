@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="css/style.css" />
   <script>document.documentElement.classList.add('js');</script>
+  <script src="js/contact.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -481,16 +482,17 @@
       <div class="container partner-inner reveal">
         <p class="eyebrow eyebrow--light">GLOBAL PARTNERSHIP</p>
         <h2 class="partner-title" id="partner-title" data-i18n="partner.title">KOCHI 글로벌 파트너가 되어주세요</h2>
-        <p class="partner-desc" data-i18n="partner.desc">글로벌 유통·대리점 네트워크에 합류해 성장하는 에너지 저장 시장의 기회를 함께하세요. 제품 상담은 언제든 고객센터로 문의하실 수 있습니다.</p>
+        <p class="partner-desc"><span data-i18n="partner.desc">글로벌 유통·대리점 네트워크에 합류해 성장하는 에너지 저장 시장의 기회를 함께하세요.</span><span class="if-contact" data-i18n="partner.desc2"> 제품 상담은 언제든 고객센터로 문의하실 수 있습니다.</span></p>
         <ul class="partner-points">
           <li data-i18n="partner.b1">제품 교육 · 기술 지원</li>
           <li data-i18n="partner.b2">마케팅 · 세일즈 자료 제공</li>
           <li data-i18n="partner.b3">지역별 파트너십 협의</li>
         </ul>
         <div class="partner-actions">
-          <a class="btn btn--light" href="mailto:partner@kochi.example"><span data-i18n="btn.contact">문의하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--light if-contact" data-contact-link="partner"><span data-i18n="btn.contact">문의하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn--outline-light" href="#products"><span data-i18n="btn.browse">제품 둘러보기</span></a>
         </div>
+        <p class="partner-soon if-no-contact" data-i18n="contact.soon">문의 창구를 준비하고 있습니다. 정해지는 대로 이곳에서 안내하겠습니다.</p>
       </div>
     </section>
   </main>
@@ -505,8 +507,9 @@
         </a>
         <p class="footer-about" data-i18n="footer.about">KOCHI는 한국의 코리아비티에스와 중국의 엘리트가 함께 세운 합작법인입니다. 인산철 배터리를 중심으로 현장에 맞는 전원 솔루션을 제공합니다.</p>
         <ul class="footer-contact">
-          <li><span data-i18n="footer.email">이메일</span><a href="mailto:hello@kochi.example">hello@kochi.example</a></li>
-          <li><span data-i18n="footer.tel">대표전화</span><a href="tel:+820000000000">+82 00-0000-0000</a></li>
+          <li class="if-email"><span data-i18n="footer.email">이메일</span><a data-contact="email"></a></li>
+          <li class="if-tel"><span data-i18n="footer.tel">대표전화</span><a data-contact="tel"></a></li>
+          <li class="if-no-contact" data-i18n="contact.none">연락처 준비 중</li>
         </ul>
         <div class="social">
           <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 4.5 2.5-4.5 2.5z" fill="currentColor"/></svg></a>
