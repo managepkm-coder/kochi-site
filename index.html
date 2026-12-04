@@ -27,7 +27,7 @@
         <ul class="gnb-list">
           <li><a class="gnb-link" href="#home" data-i18n="nav.home">홈</a></li>
           <li class="has-mega">
-            <a class="gnb-link" href="#products" data-i18n="nav.products">제품</a>
+            <a class="gnb-link" href="products.html" data-spy="products" data-i18n="nav.products">제품</a>
             <div class="mega">
               <div class="mega-inner">
                 <a class="mega-card" href="#products" data-filter-link="aio">
@@ -50,8 +50,12 @@
                   <strong data-i18n="mega.ctrl">스마트 컨트롤 패널</strong>
                   <small data-i18n="mega.ctrl.d">7인치 터치스크린 · 앱 연동</small>
                 </a>
-                <a class="mega-all" href="#products" data-filter-link="all"><span data-i18n="mega.all">전체 제품 보기</span>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <div class="mega-side">
+                  <a class="mega-all" href="products.html"><span data-i18n="mega.cfg">제품 구성하기</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                  <a class="mega-all mega-all--line" href="#products" data-filter-link="all"><span data-i18n="mega.all">전체 제품 보기</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
               </div>
             </div>
           </li>
@@ -115,6 +119,7 @@
           <li class="drawer-group">
             <button type="button" class="drawer-acc" aria-expanded="false"><span data-i18n="nav.products">제품</span><i aria-hidden="true"></i></button>
             <ul class="drawer-sub">
+              <li><a href="products.html" data-i18n="mega.cfg">제품 구성하기</a></li>
               <li><a href="#products" data-filter-link="aio" data-i18n="mega.aio">일체형 인버터 유닛</a></li>
               <li><a href="#products" data-filter-link="bat" data-i18n="mega.bat">인산철 배터리</a></li>
               <li><a href="#products" data-filter-link="pdu" data-i18n="mega.pdu">AC/DC 배전함</a></li>
@@ -222,49 +227,49 @@
       <div class="lineup-rail">
         <button class="rail-arrow rail-arrow--prev" type="button" aria-label="이전 제품"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
         <ul class="lineup-track" id="lineupTrack">
-          <li class="p-card" data-cat="aio"><a href="#system">
+          <li class="p-card" data-cat="aio"><a href="products.html#p1">
             <span class="p-media"><img src="assets/products/aio-48v-62.svg" alt="48V 6.2kW 일체형 인버터" loading="lazy" /></span>
             <span class="p-tag">48V · 6.2kW</span><strong class="p-name" data-i18n="p1">48V 6.2kW 일체형</strong></a></li>
-          <li class="p-card" data-cat="aio"><a href="#system">
+          <li class="p-card" data-cat="aio"><a href="products.html#p2">
             <span class="p-media"><img src="assets/products/aio-48v-36-110.svg" alt="48V 3.6kW 일체형 110V" loading="lazy" /></span>
             <span class="p-tag">48V · 3.6kW · 110V</span><strong class="p-name" data-i18n="p2">48V 3.6kW 일체형 110V</strong></a></li>
-          <li class="p-card" data-cat="aio"><a href="#system">
+          <li class="p-card" data-cat="aio"><a href="products.html#p3">
             <span class="p-media"><img src="assets/products/aio-48v-36-220.svg" alt="48V 3.6kW 일체형 220V" loading="lazy" /></span>
             <span class="p-tag">48V · 3.6kW · 220V</span><strong class="p-name" data-i18n="p3">48V 3.6kW 일체형 220V</strong></a></li>
-          <li class="p-card" data-cat="aio"><a href="#system">
+          <li class="p-card" data-cat="aio"><a href="products.html#p4">
             <span class="p-media"><img src="assets/products/aio-12v-3k.svg" alt="12V 3kW 일체형" loading="lazy" /></span>
             <span class="p-tag">12V · 3kW</span><strong class="p-name" data-i18n="p4">12V 3kW 일체형</strong></a></li>
-          <li class="p-card" data-cat="aio"><a href="#system">
+          <li class="p-card" data-cat="aio"><a href="products.html#p5">
             <span class="p-media"><img src="assets/products/aio-12v-3in1.svg" alt="12V 3kW 3-in-1 일체형" loading="lazy" /></span>
             <span class="p-tag">12V · 3kW · 3-in-1</span><strong class="p-name" data-i18n="p5">12V 3kW 3-in-1 일체형</strong></a></li>
-          <li class="p-card" data-cat="ctrl"><a href="#advantages">
+          <li class="p-card" data-cat="ctrl"><a href="products.html#p6">
             <span class="p-media"><img src="assets/products/screen-7.svg" alt="7인치 스마트 제어 화면" loading="lazy" /></span>
             <span class="p-tag">7" TOUCH · APP</span><strong class="p-name" data-i18n="p6">7인치 스마트 제어 화면</strong></a></li>
-          <li class="p-card" data-cat="bat"><a href="#system">
+          <li class="p-card" data-cat="bat"><a href="products.html#p7">
             <span class="p-media"><img src="assets/products/bat-48v-5.svg" alt="48V 5kWh 배터리" loading="lazy" /></span>
             <span class="p-tag">48V · 5kWh</span><strong class="p-name" data-i18n="p7">48V 5kWh 배터리</strong></a></li>
-          <li class="p-card" data-cat="bat"><a href="#system">
+          <li class="p-card" data-cat="bat"><a href="products.html#p8">
             <span class="p-media"><img src="assets/products/bat-48v-118.svg" alt="48V 11.8kWh 배터리" loading="lazy" /></span>
             <span class="p-tag">48V · 11.8kWh</span><strong class="p-name" data-i18n="p8">48V 11.8kWh 배터리</strong></a></li>
-          <li class="p-card" data-cat="bat"><a href="#system">
+          <li class="p-card" data-cat="bat"><a href="products.html#p9">
             <span class="p-media"><img src="assets/products/bat-12v-588.svg" alt="12V 5.88kWh 배터리" loading="lazy" /></span>
             <span class="p-tag">12V · 5.88kWh</span><strong class="p-name" data-i18n="p9">12V 5.88kWh 배터리</strong></a></li>
-          <li class="p-card" data-cat="bat"><a href="#system">
+          <li class="p-card" data-cat="bat"><a href="products.html#p10">
             <span class="p-media"><img src="assets/products/bat-12v-8.svg" alt="12V 8kWh 배터리" loading="lazy" /></span>
             <span class="p-tag">12V · 8kWh</span><strong class="p-name" data-i18n="p10">12V 8kWh 배터리</strong></a></li>
-          <li class="p-card" data-cat="bat"><a href="#system">
+          <li class="p-card" data-cat="bat"><a href="products.html#p11">
             <span class="p-media"><img src="assets/products/bat-12v-12.svg" alt="12V 12kWh 배터리" loading="lazy" /></span>
             <span class="p-tag">12V · 12kWh</span><strong class="p-name" data-i18n="p11">12V 12kWh 배터리</strong></a></li>
-          <li class="p-card" data-cat="pdu"><a href="#system">
+          <li class="p-card" data-cat="pdu"><a href="products.html#p12">
             <span class="p-media"><img src="assets/products/pdu-4-16.svg" alt="4+16채널 배전함" loading="lazy" /></span>
             <span class="p-tag">AC 4 + DC 16</span><strong class="p-name" data-i18n="p12">4+16채널 배전함</strong></a></li>
-          <li class="p-card" data-cat="pdu"><a href="#system">
+          <li class="p-card" data-cat="pdu"><a href="products.html#p13">
             <span class="p-media"><img src="assets/products/pdu-ac-6.svg" alt="6채널 AC 배전함" loading="lazy" /></span>
             <span class="p-tag">AC · 6CH</span><strong class="p-name" data-i18n="p13">6채널 AC 배전함</strong></a></li>
-          <li class="p-card" data-cat="pdu"><a href="#system">
+          <li class="p-card" data-cat="pdu"><a href="products.html#p14">
             <span class="p-media"><img src="assets/products/pdu-dc-8.svg" alt="8채널 DC 배전함" loading="lazy" /></span>
             <span class="p-tag">DC · 8CH</span><strong class="p-name" data-i18n="p14">8채널 DC 배전함</strong></a></li>
-          <li class="p-card" data-cat="pdu"><a href="#system">
+          <li class="p-card" data-cat="pdu"><a href="products.html#p15">
             <span class="p-media"><img src="assets/products/pdu-6-6-6.svg" alt="6+6+6채널 배전함" loading="lazy" /></span>
             <span class="p-tag">6 + 6 + 6CH</span><strong class="p-name" data-i18n="p15">6+6+6채널 배전함</strong></a></li>
         </ul>
@@ -287,7 +292,7 @@
               <div><dt>11.8<small>kWh</small></dt><dd data-i18n="sys1.s2">단일 모듈 최대 용량</dd></div>
               <div><dt>110/220<small>V</small></dt><dd data-i18n="sys1.s3">AC 출력 대응</dd></div>
             </dl>
-            <a class="btn btn--dark" href="#products"><span data-i18n="btn.more">자세히 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--dark" href="products.html#48v"><span data-i18n="btn.configure">직접 구성하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <figure class="system-visual reveal" aria-label="48V 시스템 구성도: 스마트 제어 화면, 48V 일체형 유닛, 48V 배터리, 배전함">
             <svg viewBox="0 0 640 470" role="img" aria-hidden="true">
@@ -328,7 +333,7 @@
               <div><dt>12<small>kWh</small></dt><dd data-i18n="sys2.s2">단일 모듈 최대 용량</dd></div>
               <div><dt>3-in-1</dt><dd data-i18n="sys2.s3">인버터·충전·MPPT 통합</dd></div>
             </dl>
-            <a class="btn btn--dark" href="#products"><span data-i18n="btn.more">자세히 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--dark" href="products.html#12v"><span data-i18n="btn.configure">직접 구성하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <figure class="system-visual reveal" aria-label="12V 시스템 구성도: 3-in-1 일체형 유닛, 12V 배터리, DC 배전함, 스마트 제어 화면">
             <svg viewBox="0 0 640 470" role="img" aria-hidden="true">
@@ -514,6 +519,7 @@
       <nav class="footer-col" aria-labelledby="fc-products">
         <h3 id="fc-products" data-i18n="footer.products">제품</h3>
         <ul>
+          <li><a href="products.html" data-i18n="mega.cfg">제품 구성하기</a></li>
           <li><a href="#products" data-filter-link="aio" data-i18n="f.p1">일체형 인버터</a></li>
           <li><a href="#products" data-filter-link="bat" data-i18n="f.p2">인산철 배터리</a></li>
           <li><a href="#products" data-filter-link="pdu" data-i18n="f.p3">AC/DC 배전함</a></li>

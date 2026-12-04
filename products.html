@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ko" data-title="cfg.meta">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>제품 구성 — KOCHI</title>
+  <meta name="description" content="48V와 12V 중에서 고르고 일체형 유닛, 배터리, 배전함을 조합해 나만의 전원 시스템 구성표를 만들어 보세요." />
+  <meta name="theme-color" content="#0b0c0e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0c0e'/%3E%3Cpath d='M18 5 9 18h6l-2 9 10-14h-6l1-8Z' fill='%233bf0a6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/products.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- ============ HEADER / GNB ============ -->
+  <header class="header is-top" id="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="KOCHI 홈">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M18 6.5 10 18h5.5l-1.8 7.5L22 14h-5.6l1.6-7.5Z" fill="currentColor"/></svg>
+        <span class="logo-word">KOCHI</span>
+      </a>
+
+      <nav class="gnb" aria-label="주요 메뉴">
+        <ul class="gnb-list">
+          <li><a class="gnb-link" href="index.html" data-i18n="nav.home">홈</a></li>
+          <li class="has-mega">
+            <a class="gnb-link is-current" href="products.html" aria-current="page" data-i18n="nav.products">제품</a>
+            <div class="mega">
+              <div class="mega-inner">
+                <a class="mega-card" href="index.html?cat=aio#products">
+                  <span class="mega-thumb"><img src="assets/products/aio-48v-62.svg" alt="" loading="lazy" /></span>
+                  <strong data-i18n="mega.aio">일체형 인버터 유닛</strong>
+                  <small data-i18n="mega.aio.d">48V · 12V 올인원 파워 코어</small>
+                </a>
+                <a class="mega-card" href="index.html?cat=bat#products">
+                  <span class="mega-thumb"><img src="assets/products/bat-48v-5.svg" alt="" loading="lazy" /></span>
+                  <strong data-i18n="mega.bat">인산철 배터리</strong>
+                  <small data-i18n="mega.bat.d">5 ~ 12kWh 배터리 모듈</small>
+                </a>
+                <a class="mega-card" href="index.html?cat=pdu#products">
+                  <span class="mega-thumb"><img src="assets/products/pdu-ac-6.svg" alt="" loading="lazy" /></span>
+                  <strong data-i18n="mega.pdu">AC/DC 배전함</strong>
+                  <small data-i18n="mega.pdu.d">다채널 회로 분배·보호</small>
+                </a>
+                <a class="mega-card" href="index.html?cat=ctrl#products">
+                  <span class="mega-thumb"><img src="assets/products/screen-7.svg" alt="" loading="lazy" /></span>
+                  <strong data-i18n="mega.ctrl">스마트 컨트롤 패널</strong>
+                  <small data-i18n="mega.ctrl.d">7인치 터치스크린 · 앱 연동</small>
+                </a>
+                <div class="mega-side">
+                  <a class="mega-all" href="products.html"><span data-i18n="mega.cfg">제품 구성하기</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                  <a class="mega-all mega-all--line" href="index.html#products"><span data-i18n="mega.all">전체 제품 보기</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="has-drop">
+            <a class="gnb-link" href="index.html#solutions" data-i18n="nav.solutions">솔루션</a>
+            <ul class="drop">
+              <li><a href="index.html#sol-cart" data-i18n="sol.cart">골프카트 · RV카트</a></li>
+              <li><a href="index.html#sol-truck" data-i18n="sol.truck">트럭</a></li>
+              <li><a href="index.html#sol-forklift" data-i18n="sol.forklift">지게차</a></li>
+              <li><a href="index.html#sol-ess" data-i18n="sol.ess">ESS · UPS</a></li>
+              <li><a href="index.html#sol-sodium" data-i18n="sol.sodium">나트륨 배터리</a></li>
+              <li><a href="index.html#sol-marine" data-i18n="sol.marine">선박</a></li>
+            </ul>
+          </li>
+          <li><a class="gnb-link" href="#support" data-i18n="nav.downloads">자료실</a></li>
+          <li><a class="gnb-link" href="#company" data-i18n="nav.about">회사소개</a></li>
+          <li><a class="gnb-link" href="#contact" data-i18n="nav.contact">문의하기</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn search-toggle" type="button" aria-label="검색" aria-expanded="false" aria-controls="searchPanel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        </button>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="zh">CN</button><span aria-hidden="true">/</span>
+          <button type="button" data-lang="en">EN</button><span aria-hidden="true">/</span>
+          <button type="button" data-lang="ko" class="is-active">KR</button>
+        </div>
+        <a class="btn btn--pill header-cta" href="#contact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-1.5 2.5-4 2.5h-2"/></svg>
+          <span data-i18n="cta.support">고객센터</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-panel" id="searchPanel" hidden>
+      <form class="search-form" role="search" onsubmit="return false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <input type="search" name="q" data-i18n-ph="search.ph" placeholder="제품명 또는 모델명을 검색하세요" aria-label="검색어" />
+        <button type="button" class="search-close" aria-label="검색 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </form>
+      <div class="search-tags">
+        <button type="button" data-q="48V">#48V</button>
+        <button type="button" data-q="12V">#12V</button>
+        <button type="button" data-q="kWh">#kWh</button>
+        <button type="button" data-q="3-in-1">#3-in-1</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <nav aria-label="모바일 메뉴">
+        <ul class="drawer-list">
+          <li><a href="index.html" data-i18n="nav.home">홈</a></li>
+          <li class="drawer-group">
+            <button type="button" class="drawer-acc" aria-expanded="false"><span data-i18n="nav.products">제품</span><i aria-hidden="true"></i></button>
+            <ul class="drawer-sub">
+              <li><a href="products.html" data-i18n="mega.cfg">제품 구성하기</a></li>
+              <li><a href="index.html?cat=aio#products" data-i18n="mega.aio">일체형 인버터 유닛</a></li>
+              <li><a href="index.html?cat=bat#products" data-i18n="mega.bat">인산철 배터리</a></li>
+              <li><a href="index.html?cat=pdu#products" data-i18n="mega.pdu">AC/DC 배전함</a></li>
+              <li><a href="index.html?cat=ctrl#products" data-i18n="mega.ctrl">스마트 컨트롤 패널</a></li>
+            </ul>
+          </li>
+          <li class="drawer-group">
+            <button type="button" class="drawer-acc" aria-expanded="false"><span data-i18n="nav.solutions">솔루션</span><i aria-hidden="true"></i></button>
+            <ul class="drawer-sub">
+              <li><a href="index.html#sol-cart" data-i18n="sol.cart">골프카트 · RV카트</a></li>
+              <li><a href="index.html#sol-truck" data-i18n="sol.truck">트럭</a></li>
+              <li><a href="index.html#sol-forklift" data-i18n="sol.forklift">지게차</a></li>
+              <li><a href="index.html#sol-ess" data-i18n="sol.ess">ESS · UPS</a></li>
+              <li><a href="index.html#sol-sodium" data-i18n="sol.sodium">나트륨 배터리</a></li>
+              <li><a href="index.html#sol-marine" data-i18n="sol.marine">선박</a></li>
+            </ul>
+          </li>
+          <li><a href="#support" data-i18n="nav.downloads">자료실</a></li>
+          <li><a href="#company" data-i18n="nav.about">회사소개</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">문의하기</a></li>
+        </ul>
+      </nav>
+      <div class="drawer-foot">
+        <div class="lang lang--drawer" role="group" aria-label="Language">
+          <button type="button" data-lang="zh">CN</button><span aria-hidden="true">/</span>
+          <button type="button" data-lang="en">EN</button><span aria-hidden="true">/</span>
+          <button type="button" data-lang="ko" class="is-active">KR</button>
+        </div>
+        <a class="btn btn--dark btn--block" href="#contact"><span data-i18n="cta.support">고객센터</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ PAGE HERO ============ -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="page-hero-media"><img src="assets/photos/hero-offgrid.jpg" alt="" fetchpriority="high" /></div>
+      <div class="container page-hero-inner">
+        <p class="eyebrow eyebrow--light">PRODUCTS</p>
+        <h1 class="page-title" id="page-title" data-i18n="cfg.hero.title">제품 구성</h1>
+        <p class="page-lead" data-i18n="cfg.hero.lead">전압을 정하고 부품을 고르면, 내 차와 배에 맞는 전원 시스템 구성표가 만들어집니다.</p>
+      </div>
+    </section>
+
+    <!-- ============ CONFIGURATOR ============ -->
+    <section class="cfg" id="configurator" aria-labelledby="cfg-title">
+      <div class="container">
+        <header class="section-head section-head--center cfg-head">
+          <h2 class="section-title" id="cfg-title" data-i18n="cfg.title">내 전원 시스템 직접 구성하기</h2>
+          <p class="section-desc" data-i18n="cfg.desc">필요한 제품을 고른 뒤 구성표를 이미지로 저장해 고객센터에 보내 주세요. 담당자가 확인하고 최종 구성을 안내합니다.</p>
+        </header>
+
+        <div class="cfg-tabs" role="tablist" aria-labelledby="cfg-title">
+          <button class="cfg-tab is-active" type="button" role="tab" id="tab-48v" aria-controls="panel-48v" aria-selected="true" data-sys="48v"><strong data-i18n="cfg.tab48">48V 시스템</strong><small data-i18n="cfg.tab48.d">대형 RV · 요트</small></button>
+          <button class="cfg-tab" type="button" role="tab" id="tab-12v" aria-controls="panel-12v" aria-selected="false" tabindex="-1" data-sys="12v"><strong data-i18n="cfg.tab12">12V 시스템</strong><small data-i18n="cfg.tab12.d">캠핑카 · 카라반</small></button>
+        </div>
+
+        <div class="cfg-layout">
+          <form class="cfg-main" id="cfgForm" onsubmit="return false">
+          <!-- 제품을 더하거나 뺄 때는 아래 label.opt 만 고치면 됩니다. 구성표와 이미지는 여기서 읽어 만듭니다. -->
+          <div class="cfg-panel" role="tabpanel" id="panel-48v" aria-labelledby="tab-48v">
+          <section class="why" aria-labelledby="why-48v">
+            <h3 class="why-title" id="why-48v" data-i18n="why.48v.title">48V를 고르는 이유</h3>
+            <ul class="why-grid">
+              <li><h4 data-i18n="why.48v.1.t">가는 전선, 적은 손실</h4><p data-i18n="why.48v.1.d">같은 출력이면 전류가 12V의 4분의 1입니다. 같은 전선에서 생기는 손실은 16분의 1로 줄어듭니다.</p></li>
+              <li><h4 data-i18n="why.48v.2.t">더 빠른 충전</h4><p data-i18n="why.48v.2.d">같은 전류로 12V보다 4배 많은 전력을 채웁니다. 큰 배터리일수록 차이가 커집니다.</p></li>
+              <li><h4 data-i18n="why.48v.3.t">적은 발열</h4><p data-i18n="why.48v.3.d">전류가 작아 전선과 접속부가 덜 뜨거워집니다. 오래 쓰는 환경에 유리합니다.</p></li>
+            </ul>
+          </section>
+          <section class="cfg-group" role="radiogroup" aria-labelledby="g-48v-aio" data-kind="req">
+            <header class="cfg-group-head">
+              <span class="cfg-step" aria-hidden="true">1</span>
+              <div><h3 class="cfg-group-title" id="g-48v-aio" data-i18n="cfg.g.aio">일체형 유닛</h3><p data-i18n="cfg.g.aio.d">인버터와 충전기를 담은 시스템의 중심입니다.</p></div>
+              <span class="cfg-badge cfg-badge--req" data-i18n="cfg.req">필수 1개 선택</span>
+            </header>
+            <div class="opt-grid">
+              <label class="opt"><input class="opt-input" type="radio" name="48v-aio" value="p1" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/aio-48v-62.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">48V · 6.2kW</span><strong class="opt-name" data-i18n="p1">48V 6.2kW 일체형</strong><small class="opt-desc" data-i18n="p1.d">에어컨과 조리 가전을 함께 쓰는 대형 차량과 요트에</small></span>
+                </span></label>
+              <label class="opt"><input class="opt-input" type="radio" name="48v-aio" value="p2" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/aio-48v-36-110.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">48V · 3.6kW · 110V</span><strong class="opt-name" data-i18n="p2">48V 3.6kW 일체형 110V</strong><small class="opt-desc" data-i18n="p2.d">110V 가전을 쓰는 지역과 장비에</small></span>
+                </span></label>
+              <label class="opt"><input class="opt-input" type="radio" name="48v-aio" value="p3" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/aio-48v-36-220.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">48V · 3.6kW · 220V</span><strong class="opt-name" data-i18n="p3">48V 3.6kW 일체형 220V</strong><small class="opt-desc" data-i18n="p3.d">국내에서 쓰는 220V 가전에</small></span>
+                </span></label>
+            </div>
+          </section>
+          <section class="cfg-group" role="radiogroup" aria-labelledby="g-48v-ctrl" data-kind="inc">
+            <header class="cfg-group-head">
+              <span class="cfg-step" aria-hidden="true">2</span>
+              <div><h3 class="cfg-group-title" id="g-48v-ctrl" data-i18n="cfg.g.ctrl">스마트 제어 화면</h3><p data-i18n="cfg.g.ctrl.d">시스템 상태를 보고 조작하는 화면입니다.</p></div>
+              <span class="cfg-badge cfg-badge--inc" data-i18n="cfg.inc">기본 포함</span>
+            </header>
+            <div class="opt-grid">
+              <label class="opt"><input class="opt-input" type="radio" name="48v-ctrl" value="p6" checked />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/screen-7.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">7&quot; TOUCH · APP</span><strong class="opt-name" data-i18n="p6">7인치 스마트 제어 화면</strong><small class="opt-desc" data-i18n="p6.d">배터리 잔량과 전력 흐름을 화면과 앱에서 확인</small></span>
+                </span></label>
+            </div>
+          </section>
+          <section class="cfg-group" role="radiogroup" aria-labelledby="g-48v-bat" data-kind="req">
+            <header class="cfg-group-head">
+              <span class="cfg-step" aria-hidden="true">3</span>
+              <div><h3 class="cfg-group-title" id="g-48v-bat" data-i18n="cfg.g.bat">배터리</h3><p data-i18n="cfg.g.bat.d">인산철(LiFePO4) 배터리 용량을 고릅니다.</p></div>
+              <span class="cfg-badge cfg-badge--req" data-i18n="cfg.req">필수 1개 선택</span>
+            </header>
+            <div class="opt-grid">
+              <label class="opt"><input class="opt-input" type="radio" name="48v-bat" value="p7" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/bat-48v-5.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">48V · 5kWh</span><strong class="opt-name" data-i18n="p7">48V 5kWh 배터리</strong><small class="opt-desc" data-i18n="p7.d">설치 공간이 좁거나 짧은 일정이 많을 때</small></span>
+                </span></label>
+              <label class="opt"><input class="opt-input" type="radio" name="48v-bat" value="p8" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/bat-48v-118.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">48V · 11.8kWh</span><strong class="opt-name" data-i18n="p8">48V 11.8kWh 배터리</strong><small class="opt-desc" data-i18n="p8.d">오래 머물거나 전기를 많이 쓸 때</small></span>
+                </span></label>
+            </div>
+          </section>
+          <section class="cfg-group" role="group" aria-labelledby="g-48v-pdu" data-kind="opt">
+            <header class="cfg-group-head">
+              <span class="cfg-step" aria-hidden="true">4</span>
+              <div><h3 class="cfg-group-title" id="g-48v-pdu" data-i18n="cfg.g.pdu">배전함</h3><p data-i18n="cfg.g.pdu.d">회로가 많을 때 더합니다. 여러 개를 골라도 됩니다.</p></div>
+              <span class="cfg-badge cfg-badge--opt" data-i18n="cfg.opt">선택 사항</span>
+            </header>
+            <div class="opt-grid">
+              <label class="opt"><input class="opt-input" type="checkbox" name="48v-pdu" value="p13" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/pdu-ac-6.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">AC · 6CH</span><strong class="opt-name" data-i18n="p13">6채널 AC 배전함</strong><small class="opt-desc" data-i18n="p13.d">AC 회로 6개를 나누어 보호</small></span>
+                </span></label>
+              <label class="opt"><input class="opt-input" type="checkbox" name="48v-pdu" value="p14" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/pdu-dc-8.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">DC · 8CH</span><strong class="opt-name" data-i18n="p14">8채널 DC 배전함</strong><small class="opt-desc" data-i18n="p14.d">DC 회로 8개를 나누어 보호</small></span>
+                </span></label>
+              <label class="opt"><input class="opt-input" type="checkbox" name="48v-pdu" value="p12" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/pdu-4-16.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">AC 4 + DC 16</span><strong class="opt-name" data-i18n="p12">4+16채널 배전함</strong><small class="opt-desc" data-i18n="p12.d">AC 4채널과 DC 16채널을 한 함에</small></span>
+                </span></label>
+              <label class="opt"><input class="opt-input" type="checkbox" name="48v-pdu" value="p15" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/pdu-6-6-6.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">6 + 6 + 6CH</span><strong class="opt-name" data-i18n="p15">6+6+6채널 배전함</strong><small class="opt-desc" data-i18n="p15.d">6채널씩 세 묶음, 모두 18채널</small></span>
+                </span></label>
+            </div>
+          </section>
+          </div>
+
+          <div class="cfg-panel" role="tabpanel" id="panel-12v" aria-labelledby="tab-12v" hidden>
+          <section class="why" aria-labelledby="why-12v">
+            <h3 class="why-title" id="why-12v" data-i18n="why.12v.title">12V를 고르는 이유</h3>
+            <ul class="why-grid">
+              <li><h4 data-i18n="why.12v.1.t">12V 장비를 그대로</h4><p data-i18n="why.12v.1.d">차량용 조명과 물펌프, 환풍기를 전압 변환 없이 바로 연결합니다.</p></li>
+              <li><h4 data-i18n="why.12v.2.t">간단한 구성</h4><p data-i18n="why.12v.2.d">3-in-1 일체형 하나에 인버터와 충전, 태양광(MPPT)이 들어 있어 배선과 설치 공간이 줄어듭니다.</p></li>
+              <li><h4 data-i18n="why.12v.3.t">쓰는 만큼 고르는 용량</h4><p data-i18n="why.12v.3.d">5.88kWh부터 12kWh까지, 여행 기간에 맞춰 배터리를 고릅니다.</p></li>
+            </ul>
+          </section>
+          <section class="cfg-group" role="radiogroup" aria-labelledby="g-12v-aio" data-kind="req">
+            <header class="cfg-group-head">
+              <span class="cfg-step" aria-hidden="true">1</span>
+              <div><h3 class="cfg-group-title" id="g-12v-aio" data-i18n="cfg.g.aio">일체형 유닛</h3><p data-i18n="cfg.g.aio.d">인버터와 충전기를 담은 시스템의 중심입니다.</p></div>
+              <span class="cfg-badge cfg-badge--req" data-i18n="cfg.req">필수 1개 선택</span>
+            </header>
+            <div class="opt-grid">
+              <label class="opt"><input class="opt-input" type="radio" name="12v-aio" value="p4" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/aio-12v-3k.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">12V · 3kW</span><strong class="opt-name" data-i18n="p4">12V 3kW 일체형</strong><small class="opt-desc" data-i18n="p4.d">기존 12V 전기에 가전용 전원을 더할 때</small></span>
+                </span></label>
+              <label class="opt"><input class="opt-input" type="radio" name="12v-aio" value="p5" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/aio-12v-3in1.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">12V · 3kW · 3-in-1</span><strong class="opt-name" data-i18n="p5">12V 3kW 3-in-1 일체형</strong><small class="opt-desc" data-i18n="p5.d">인버터·충전·태양광(MPPT)까지 하나로 끝내고 싶을 때</small></span>
+                </span></label>
+            </div>
+          </section>
+          <section class="cfg-group" role="radiogroup" aria-labelledby="g-12v-ctrl" data-kind="inc">
+            <header class="cfg-group-head">
+              <span class="cfg-step" aria-hidden="true">2</span>
+              <div><h3 class="cfg-group-title" id="g-12v-ctrl" data-i18n="cfg.g.ctrl">스마트 제어 화면</h3><p data-i18n="cfg.g.ctrl.d">시스템 상태를 보고 조작하는 화면입니다.</p></div>
+              <span class="cfg-badge cfg-badge--inc" data-i18n="cfg.inc">기본 포함</span>
+            </header>
+            <div class="opt-grid">
+              <label class="opt"><input class="opt-input" type="radio" name="12v-ctrl" value="p6" checked />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/screen-7.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">7&quot; TOUCH · APP</span><strong class="opt-name" data-i18n="p6">7인치 스마트 제어 화면</strong><small class="opt-desc" data-i18n="p6.d">배터리 잔량과 전력 흐름을 화면과 앱에서 확인</small></span>
+                </span></label>
+            </div>
+          </section>
+          <section class="cfg-group" role="radiogroup" aria-labelledby="g-12v-bat" data-kind="req">
+            <header class="cfg-group-head">
+              <span class="cfg-step" aria-hidden="true">3</span>
+              <div><h3 class="cfg-group-title" id="g-12v-bat" data-i18n="cfg.g.bat">배터리</h3><p data-i18n="cfg.g.bat.d">인산철(LiFePO4) 배터리 용량을 고릅니다.</p></div>
+              <span class="cfg-badge cfg-badge--req" data-i18n="cfg.req">필수 1개 선택</span>
+            </header>
+            <div class="opt-grid">
+              <label class="opt"><input class="opt-input" type="radio" name="12v-bat" value="p9" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/bat-12v-588.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">12V · 5.88kWh</span><strong class="opt-name" data-i18n="p9">12V 5.88kWh 배터리</strong><small class="opt-desc" data-i18n="p9.d">주말 캠핑에 알맞은 기본 용량</small></span>
+                </span></label>
+              <label class="opt"><input class="opt-input" type="radio" name="12v-bat" value="p10" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/bat-12v-8.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">12V · 8kWh</span><strong class="opt-name" data-i18n="p10">12V 8kWh 배터리</strong><small class="opt-desc" data-i18n="p10.d">며칠씩 이어지는 여행에 여유 있게</small></span>
+                </span></label>
+              <label class="opt"><input class="opt-input" type="radio" name="12v-bat" value="p11" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/bat-12v-12.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">12V · 12kWh</span><strong class="opt-name" data-i18n="p11">12V 12kWh 배터리</strong><small class="opt-desc" data-i18n="p11.d">차에서 오래 지내거나 전기를 많이 쓸 때</small></span>
+                </span></label>
+            </div>
+          </section>
+          </div>
+
+          <section class="cfg-group cfg-group--note">
+            <header class="cfg-group-head">
+              <div><h3 class="cfg-group-title"><label for="cfgNote" data-i18n="cfg.note">남기실 말씀</label></h3><p data-i18n="cfg.note.d">구성표 이미지에 함께 적힙니다.</p></div>
+              <span class="cfg-badge cfg-badge--opt" data-i18n="cfg.opt">선택 사항</span>
+            </header>
+            <textarea class="cfg-note" id="cfgNote" rows="3" maxlength="200" data-i18n-ph="cfg.note.ph" placeholder="예: 배터리 2개가 필요합니다. 에어컨을 하루 4시간 정도 씁니다."></textarea>
+          </section>
+          </form>
+
+          <aside class="cfg-side" aria-labelledby="sheetTitle">
+            <div class="sheet" id="sheet">
+              <header class="sheet-head">
+                <span class="logo"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M18 6.5 10 18h5.5l-1.8 7.5L22 14h-5.6l1.6-7.5Z" fill="currentColor"/></svg><span class="logo-word">KOCHI</span></span>
+                <time class="sheet-date" id="sheetDate"></time>
+                <h3 class="sheet-title" id="sheetTitle">48V 시스템 구성표</h3>
+              </header>
+              <ul class="sheet-rows" id="sheetRows"></ul>
+              <p class="sheet-foot" data-i18n="sheet.foot">가격과 최종 사양은 고객센터에서 확인한 뒤 정해집니다.</p>
+            </div>
+            <p class="cfg-status" id="cfgStatus" role="status"></p>
+            <button class="btn btn--dark btn--block" type="button" id="cfgSave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i18n="cfg.save">구성표 이미지 저장</span></button>
+            <a class="btn btn--line btn--block" id="cfgMail" href="#contact"><span data-i18n="cfg.mail">이메일로 문의하기</span></a>
+            <figure class="cfg-result" id="cfgResult" hidden>
+              <figcaption data-i18n="cfg.result">저장되지 않았다면 아래 이미지를 길게 눌러 저장하세요.</figcaption>
+              <img alt="" />
+            </figure>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ USE CASES ============ -->
+    <section class="uses" id="uses" aria-labelledby="uses-title">
+      <div class="container">
+        <header class="section-head section-head--center reveal">
+          <h2 class="section-title" id="uses-title" data-i18n="uses.title">이런 곳에 알맞습니다</h2>
+        </header>
+        <ul class="use-grid">
+          <li class="scn-card use-card reveal">
+            <img src="assets/photos/hero-marine.jpg" alt="바다 위를 항해하는 요트" loading="lazy" />
+            <div class="scn-body">
+              <p class="scn-label">48V SYSTEM</p>
+              <h3 data-i18n="uses.1.t">대형 RV와 요트</h3>
+              <p data-i18n="uses.1.d">에어컨처럼 전기를 많이 쓰는 장비가 있다면 48V가 알맞습니다.</p>
+              <a class="btn btn--glass btn--sm" href="#48v"><span data-i18n="uses.1.b">48V로 구성하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </li>
+          <li class="scn-card use-card reveal">
+            <img src="assets/photos/hero-rv.jpg" alt="노을 진 캠핑장에 정차한 캠핑 트레일러" loading="lazy" />
+            <div class="scn-body">
+              <p class="scn-label">12V SYSTEM</p>
+              <h3 data-i18n="uses.2.t">캠핑카와 카라반</h3>
+              <p data-i18n="uses.2.d">조명과 냉장고, 물펌프를 주로 쓴다면 12V로 간단하게 꾸밀 수 있습니다.</p>
+              <a class="btn btn--glass btn--sm" href="#12v"><span data-i18n="uses.2.b">12V로 구성하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="partner" id="contact" aria-labelledby="help-title">
+      <div class="partner-bg" aria-hidden="true"><img src="assets/photos/partner-solar.jpg" alt="" loading="lazy" /></div>
+      <div class="container partner-inner reveal">
+        <h2 class="partner-title" id="help-title" data-i18n="help.title">무엇을 골라야 할지 모르겠다면</h2>
+        <p class="partner-desc" data-i18n="help.desc">쓰시는 장비와 하루 사용 시간만 알려 주세요. 담당자가 알맞은 구성을 제안합니다. 골프카트, 트럭, 지게차처럼 전용 배터리가 필요한 장비도 상담해 드립니다.</p>
+        <div class="partner-actions">
+          <a class="btn btn--light" href="mailto:hello@kochi.example"><span data-i18n="btn.contact">문의하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--outline-light" href="index.html#solutions"><span data-i18n="help.sol">6가지 솔루션 보기</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand" id="company-intro">
+        <a class="logo logo--light" href="index.html" aria-label="KOCHI 홈">
+          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M18 6.5 10 18h5.5l-1.8 7.5L22 14h-5.6l1.6-7.5Z" fill="currentColor"/></svg>
+          <span class="logo-word">KOCHI</span>
+        </a>
+        <p class="footer-about" data-i18n="footer.about">KOCHI는 한국의 코리아비티에스와 중국의 엘리트가 함께 세운 합작법인입니다. 인산철 배터리를 중심으로 현장에 맞는 전원 솔루션을 제공합니다.</p>
+        <ul class="footer-contact">
+          <li><span data-i18n="footer.email">이메일</span><a href="mailto:hello@kochi.example">hello@kochi.example</a></li>
+          <li><span data-i18n="footer.tel">대표전화</span><a href="tel:+820000000000">+82 00-0000-0000</a></li>
+        </ul>
+        <div class="social">
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 4.5 2.5-4.5 2.5z" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-3.2c0-1.4.9-2.3 2.1-2.3s1.9.9 1.9 2.3V16M11.5 10.5V16"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.4-3.5 3.6V11H8v3.4h2.5V21H14v-6.6h2.4l.6-3.4h-3V9.2c0-.4.3-.7.7-.7Z"/></svg></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-labelledby="fc-products">
+        <h3 id="fc-products" data-i18n="footer.products">제품</h3>
+        <ul>
+          <li><a href="products.html" data-i18n="mega.cfg">제품 구성하기</a></li>
+          <li><a href="index.html?cat=aio#products" data-i18n="f.p1">일체형 인버터</a></li>
+          <li><a href="index.html?cat=bat#products" data-i18n="f.p2">인산철 배터리</a></li>
+          <li><a href="index.html?cat=pdu#products" data-i18n="f.p3">AC/DC 배전함</a></li>
+          <li><a href="index.html?cat=ctrl#products" data-i18n="f.p4">스마트 제어 패널</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="fc-solutions">
+        <h3 id="fc-solutions" data-i18n="footer.solutions">솔루션</h3>
+        <ul>
+          <li><a href="index.html#sol-cart" data-i18n="sol.cart">골프카트 · RV카트</a></li>
+          <li><a href="index.html#sol-truck" data-i18n="sol.truck">트럭</a></li>
+          <li><a href="index.html#sol-forklift" data-i18n="sol.forklift">지게차</a></li>
+          <li><a href="index.html#sol-ess" data-i18n="sol.ess">ESS · UPS</a></li>
+          <li><a href="index.html#sol-sodium" data-i18n="sol.sodium">나트륨 배터리</a></li>
+          <li><a href="index.html#sol-marine" data-i18n="sol.marine">선박</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" id="support" aria-labelledby="fc-support">
+        <h3 id="fc-support" data-i18n="footer.support">지원</h3>
+        <ul>
+          <li><a href="#" data-i18n="f.u1">자료 다운로드</a></li>
+          <li><a href="#" data-i18n="f.u2">설치 가이드</a></li>
+          <li><a href="#" data-i18n="f.u3">보증·A/S 정책</a></li>
+          <li><a href="#" data-i18n="f.u4">자주 묻는 질문</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" id="company" aria-labelledby="fc-company">
+        <h3 id="fc-company" data-i18n="footer.company">회사</h3>
+        <ul>
+          <li><a href="#company-intro" data-i18n="f.c1">회사소개</a></li>
+          <li><a href="#" data-i18n="f.c2">뉴스·공지</a></li>
+          <li><a href="index.html#contact" data-i18n="f.c3">파트너 모집</a></li>
+          <li><a href="#contact" data-i18n="f.c4">문의하기</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="copyright">© 2026 KOCHI Power. All rights reserved.</p>
+      <ul class="policy">
+        <li><a href="#" class="is-strong" data-i18n="policy.privacy">개인정보처리방침</a></li>
+        <li><a href="#" data-i18n="policy.terms">이용약관</a></li>
+        <li><button type="button" class="cookie-open" data-i18n="policy.cookie">쿠키 설정</button></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+  <!-- Cookie preferences -->
+  <dialog class="cookie-dialog" id="cookieDialog" aria-labelledby="cookie-title">
+    <form method="dialog" class="cookie-form">
+      <h2 id="cookie-title" data-i18n="cookie.title">쿠키 설정</h2>
+      <p class="cookie-desc" data-i18n="cookie.desc">더 나은 이용 경험을 위해 쿠키를 사용합니다. 항목별로 사용 여부를 선택할 수 있습니다.</p>
+      <label class="cookie-row">
+        <span><strong data-i18n="cookie.n">필수 쿠키</strong><small data-i18n="cookie.n.d">사이트 기본 기능에 필요하며 끌 수 없습니다.</small></span>
+        <input type="checkbox" class="switch" checked disabled />
+      </label>
+      <label class="cookie-row">
+        <span><strong data-i18n="cookie.a">분석 쿠키</strong><small data-i18n="cookie.a.d">방문 통계를 바탕으로 사이트를 개선합니다.</small></span>
+        <input type="checkbox" class="switch" name="analytics" />
+      </label>
+      <label class="cookie-row">
+        <span><strong data-i18n="cookie.m">마케팅 쿠키</strong><small data-i18n="cookie.m.d">관심사에 맞는 제품 소식을 제공합니다.</small></span>
+        <input type="checkbox" class="switch" name="marketing" />
+      </label>
+      <div class="cookie-actions">
+        <button class="btn btn--line btn--sm" value="cancel" data-i18n="cookie.cancel">취소</button>
+        <button class="btn btn--dark btn--sm" value="save" data-i18n="cookie.save">설정 저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/configurator.js"></script>
+</body>
+</html>

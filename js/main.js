@@ -1,4 +1,6 @@
-/* KOCHI — Landing interactions (vanilla JS, no dependencies) */
+/* KOCHI — 모든 페이지가 함께 쓰는 스크립트 (vanilla JS, no dependencies)
+   히어로와 제품 레일은 메인(index.html)에만 있으므로, 없으면 건너뜁니다.
+   제품 구성 페이지(products.html) 전용 코드는 js/configurator.js 에 있습니다. */
 (() => {
   'use strict';
 
@@ -42,7 +44,7 @@
     lang = DICT[next] ? next : 'ko';
     textNodes.forEach((n) => { n.innerHTML = t(n.dataset.i18n); });
     phNodes.forEach((n) => { n.placeholder = t(n.dataset.i18nPh); });
-    document.title = t('meta.title');
+    document.title = t(document.documentElement.dataset.title || 'meta.title');
     document.documentElement.lang = HTML_LANG[lang];
     $$('[data-lang]').forEach((b) => {
       const on = b.dataset.lang === lang;
@@ -50,7 +52,8 @@
       b.setAttribute('aria-pressed', String(on));
     });
     try { localStorage.setItem('kochi-lang', lang); } catch (e) { /* storage blocked */ }
-    rail.update();
+    rail?.update();
+    document.dispatchEvent(new Event('kochi:lang'));
   };
 
   $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
@@ -116,6 +119,7 @@
   const runSearch = (q) => {
     q = q.trim().toLowerCase();
     if (!q) return;
+    if (!rail) { location.href = `index.html?q=${encodeURIComponent(q)}#products`; return; }
     const n = rail.search(q);
     setSearch(false);
     $('#products').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
@@ -133,63 +137,67 @@
   /* ---------------------------------------------------------
      Hero slider
   --------------------------------------------------------- */
-  const hero = $('.hero');
-  const slides = $$('.hero-slide', hero);
-  const dots = $$('.hero-dot', hero);
-  const counter = $('.hero-current', hero);
-  let idx = 0;
+  (() => {
+    const hero = $('.hero');
+    if (!hero) return;
+    const slides = $$('.hero-slide', hero);
+    const dots = $$('.hero-dot', hero);
+    const counter = $('.hero-current', hero);
+    let idx = 0;
 
-  const goTo = (i) => {
-    const next = (i + slides.length) % slides.length;
-    slides[idx].classList.remove('is-active');
-    idx = next;
-    slides[idx].classList.add('is-active');
-    slides.forEach((s, k) => s.setAttribute('aria-hidden', String(k !== idx)));
-    dots.forEach((d, k) => {
-      d.classList.remove('is-active');
-      d.classList.toggle('is-done', k < idx);
-      d.setAttribute('aria-selected', String(k === idx));
+    const goTo = (i) => {
+      const next = (i + slides.length) % slides.length;
+      slides[idx].classList.remove('is-active');
+      idx = next;
+      slides[idx].classList.add('is-active');
+      slides.forEach((s, k) => s.setAttribute('aria-hidden', String(k !== idx)));
+      dots.forEach((d, k) => {
+        d.classList.remove('is-active');
+        d.classList.toggle('is-done', k < idx);
+        d.setAttribute('aria-selected', String(k === idx));
+      });
+      void dots[idx].offsetWidth; // restart CSS progress animation
+      dots[idx].classList.add('is-active');
+      counter.textContent = String(idx + 1).padStart(2, '0');
+    };
+
+    // autoplay is driven by the dot's CSS progress animation (pausable)
+    hero.addEventListener('animationend', (e) => {
+      if (e.animationName === 'dot-fill' && !reduced) goTo(idx + 1);
     });
-    void dots[idx].offsetWidth; // restart CSS progress animation
-    dots[idx].classList.add('is-active');
-    counter.textContent = String(idx + 1).padStart(2, '0');
-  };
+    if (reduced) hero.classList.add('is-paused');
 
-  // autoplay is driven by the dot's CSS progress animation (pausable)
-  hero.addEventListener('animationend', (e) => {
-    if (e.animationName === 'dot-fill' && !reduced) goTo(idx + 1);
-  });
-  if (reduced) hero.classList.add('is-paused');
+    $('.hero-arrow--prev').addEventListener('click', () => goTo(idx - 1));
+    $('.hero-arrow--next').addEventListener('click', () => goTo(idx + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => goTo(k)));
+    hero.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') goTo(idx - 1);
+      if (e.key === 'ArrowRight') goTo(idx + 1);
+    });
 
-  $('.hero-arrow--prev').addEventListener('click', () => goTo(idx - 1));
-  $('.hero-arrow--next').addEventListener('click', () => goTo(idx + 1));
-  dots.forEach((d, k) => d.addEventListener('click', () => goTo(k)));
-  hero.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') goTo(idx - 1);
-    if (e.key === 'ArrowRight') goTo(idx + 1);
-  });
+    // swipe (touch)
+    let touchX = null;
+    hero.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) goTo(idx + (dx < 0 ? 1 : -1));
+      touchX = null;
+    });
 
-  // swipe (touch)
-  let touchX = null;
-  hero.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-  hero.addEventListener('touchend', (e) => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 50) goTo(idx + (dx < 0 ? 1 : -1));
-    touchX = null;
-  });
-
-  // pause while hero is off-screen or tab is hidden
-  const setHeroPaused = (p) => { if (!reduced) hero.classList.toggle('is-paused', p); };
-  new IntersectionObserver(([en]) => setHeroPaused(!en.isIntersecting), { threshold: 0.2 }).observe(hero);
-  document.addEventListener('visibilitychange', () => setHeroPaused(document.hidden));
-  goTo(0);
+    // pause while hero is off-screen or tab is hidden
+    const setHeroPaused = (p) => { if (!reduced) hero.classList.toggle('is-paused', p); };
+    new IntersectionObserver(([en]) => setHeroPaused(!en.isIntersecting), { threshold: 0.2 }).observe(hero);
+    document.addEventListener('visibilitychange', () => setHeroPaused(document.hidden));
+    goTo(0);
+  })();
 
   /* ---------------------------------------------------------
      Product lineup rail: arrows, drag, progress, filter
   --------------------------------------------------------- */
   const rail = (() => {
     const track = $('#lineupTrack');
+    if (!track) return null;
     const cards = $$('.p-card', track);
     const prev = $('.rail-arrow--prev');
     const next = $('.rail-arrow--next');
@@ -313,11 +321,11 @@
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
-      const target = `#${NAV_MAP[en.target.id] || en.target.id}`;
-      navLinks.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === target));
+      const target = NAV_MAP[en.target.id] || en.target.id;
+      navLinks.forEach((a) => a.classList.toggle('is-current', (a.dataset.spy || a.getAttribute('href').slice(1)) === target));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  $$('main > section[id]').forEach((s) => spy.observe(s));
+  if (rail) $$('main > section[id]').forEach((s) => spy.observe(s)); // 메인에서만. 다른 페이지는 HTML 에 현재 메뉴를 표시해 둔다
 
   /* ---------------------------------------------------------
      Cookie preferences
@@ -350,5 +358,17 @@
   --------------------------------------------------------- */
   let stored = null;
   try { stored = localStorage.getItem('kochi-lang'); } catch (e) { /* ignore */ }
-  if (stored && stored !== 'ko') setLang(stored); else rail.update();
+  if (stored && stored !== 'ko') setLang(stored); else rail?.update();
+
+  /* ---------------------------------------------------------
+     다른 페이지에서 넘어온 경우: index.html?cat=bat#products · ?q=48V#products
+  --------------------------------------------------------- */
+  if (rail) {
+    const params = new URLSearchParams(location.search);
+    const cat = params.get('cat');
+    if (cat && $$('.chip').some((c) => c.dataset.filter === cat)) rail.filter(cat);
+    if (params.get('q')) runSearch(params.get('q'));
+  }
+
+  window.KOCHI = { t, toast, reduced };
 })();

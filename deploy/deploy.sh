@@ -11,7 +11,7 @@ DIR=${DIR:?"DIR=<사이트 폴더> 를 지정하세요"}
 
 cd "$(dirname "$0")/.."
 
-tar -czf - index.html css js assets | ssh "$HOST" "set -e
+tar -czf - *.html css js assets | ssh "$HOST" "set -e
   rm -rf '$DIR.new' && mkdir -p '$DIR.new'
   tar -xzf - --no-same-owner -C '$DIR.new'
   chmod -R u=rwX,go=rX '$DIR.new'

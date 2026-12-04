@@ -136,7 +136,7 @@ svg[viewBox="0 0 24 24"] {
   box-shadow: 0 1px 0 var(--line);
 }
 .header.is-scrolled::before, .header.is-solid::before,
-.header:has(.has-mega:hover)::before, .header:has(.has-drop:hover)::before { opacity: 0; }
+.header:has(.has-mega:hover)::before, .header:has(.has-drop:hover)::before, .header:has(.has-mega:focus-within)::before { opacity: 0; }
 .header.is-hidden { transform: translateY(-100%); }
 
 .header-inner {
@@ -193,6 +193,9 @@ svg[viewBox="0 0 24 24"] {
 .mega-all:hover { background: var(--accent); color: var(--ink); }
 .mega-all svg { transition: transform .35s var(--ease); }
 .mega-all:hover svg { transform: translateX(4px); }
+/* 제품 메뉴 오른쪽 끝: 위는 제품 구성 페이지, 아래는 전체 제품 */
+.mega-side { display: grid; grid-template-rows: 1.5fr 1fr; gap: 10px; }
+.mega-all--line { background: var(--surface); color: var(--text); }
 
 /* Dropdown (솔루션) */
 .has-drop { position: relative; }
@@ -225,7 +228,7 @@ svg[viewBox="0 0 24 24"] {
 .btn--pill:hover svg { transform: none; }
 .btn--pill:hover { background: var(--accent); }
 .header.is-scrolled .header-cta, .header.is-solid .header-cta,
-.header:has(.has-mega:hover) .header-cta, .header:has(.has-drop:hover) .header-cta { background: var(--ink); color: #fff; }
+.header:has(.has-mega:hover) .header-cta, .header:has(.has-drop:hover) .header-cta, .header:has(.has-mega:focus-within) .header-cta { background: var(--ink); color: #fff; }
 .header.is-scrolled .header-cta:hover, .header.is-solid .header-cta:hover { background: var(--accent); color: var(--ink); }
 
 .menu-toggle {
