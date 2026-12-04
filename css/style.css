@@ -532,7 +532,7 @@ html[lang="en"] .hero-title { max-width: 14em; letter-spacing: -.03em; }
   max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding-inline: var(--gutter);
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
 }
-.scn-card { position: relative; isolation: isolate; aspect-ratio: 9 / 10; border-radius: 26px; overflow: hidden; color: #fff; background: #15171a; scroll-margin-top: 24px; }
+.scn-card { position: relative; isolation: isolate; aspect-ratio: 1; border-radius: 26px; overflow: hidden; color: #fff; background: #15171a; scroll-margin-top: 24px; }
 .scn-card img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
 .scn-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, .58) 52%, rgba(0, 0, 0, .92) 100%); transition: opacity .5s; }
 .scn-card:hover img { transform: scale(1.07); }
@@ -695,6 +695,11 @@ html[lang="en"] .hero-title { max-width: 14em; letter-spacing: -.03em; }
   .chips::-webkit-scrollbar { display: none; }
   .rail-arrow { display: none; }
   .spec-list > div + div { padding-left: 12px; }
+  .scn-body { padding: 20px; }
+  .scn-body .scn-label { margin-bottom: 6px; }
+  .scn-body h3 { font-size: 21px; margin-bottom: 6px; }
+  .scn-body p { font-size: 14px; line-height: 1.55; margin-bottom: 16px; }
+  .scn-body .btn--sm { height: 40px; }
   .visual-legend { position: static; margin: 4px 8px 8px; border-radius: 14px; justify-content: center; }
   .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 36px 24px; }
   .footer-bottom { flex-direction: column-reverse; align-items: flex-start; }
@@ -711,7 +716,8 @@ html[lang="en"] .hero-title { max-width: 14em; letter-spacing: -.03em; }
   .scn-scroller { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
   .scn-scroller::-webkit-scrollbar { display: none; }
   .scn-grid { display: flex; width: max-content; max-width: none; gap: 12px; }
-  .scn-card { width: 80vw; aspect-ratio: 4 / 5; scroll-snap-align: center; }
+  .scn-card { width: 84vw; scroll-snap-align: center; }
+  .js .scn-card.reveal { opacity: 1; transform: none; } /* 옆 카드가 살짝 보여야 스와이프할 수 있음을 알 수 있다 */
   .spec-list dt { font-size: 21px; }
   .partner-actions .btn { flex: 1 1 auto; }
 }

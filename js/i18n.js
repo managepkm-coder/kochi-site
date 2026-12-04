@@ -96,7 +96,7 @@ window.KOCHI_I18N = {
     'adv4.d': 'Real-time monitoring and remote control via a 7" touchscreen and mobile app.',
     'adv4.k': 'Touchscreen · App',
 
-    'scn.title': 'From Carts to Ships: Six Battery Solutions',
+    'scn.title': 'Six Battery Solutions',
     'scn.desc': 'Built around LiFePO4 batteries, with power matched to your equipment and your site.',
     'scn1.title': 'Golf Cart & RV Solution',
     'scn1.desc': 'Light, long-lasting LiFePO4 power for a full day of driving, with no watering required.',
@@ -243,7 +243,7 @@ window.KOCHI_I18N = {
     'adv4.d': '7 寸触摸屏与手机 APP 联动，实时监控与远程控制。',
     'adv4.k': '触摸屏 · APP',
 
-    'scn.title': '从球车到船舶，六大电池解决方案',
+    'scn.title': '六大电池解决方案',
     'scn.desc': '以磷酸铁锂电池为核心，为您的设备与现场提供合适的电源方案。',
     'scn1.title': '高尔夫球车 · 房车解决方案',
     'scn1.desc': '轻便耐用的磷酸铁锂电池，满足全天行驶，无需像铅酸电池那样加水维护。',
