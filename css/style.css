@@ -662,6 +662,7 @@ html:not(.has-contact) .if-contact, html.has-contact .if-no-contact { display: n
   opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .35s, transform .35s var(--ease);
 }
 .toast.is-show { opacity: 1; transform: none; }
+.toast--mid { bottom: auto; top: 50%; translate: -50% -50%; width: max-content; max-width: calc(100vw - 40px); padding: 22px 34px; border-radius: 20px; background: #fff; color: var(--ink); box-shadow: 0 24px 70px rgba(0, 0, 0, .34), 0 0 0 1px var(--line); font-size: 17px; text-align: center; }
 
 /* ---------- Reveal on scroll ---------- */
 .js .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }

@@ -5,6 +5,7 @@ window.KOCHI_I18N = {
   ko: {
     'meta.title': 'KOCHI — 인산철 배터리 · 전원 솔루션',
     'cookie.saved': '쿠키 설정이 저장되었습니다.',
+    'support.soon': '고객센터는 준비 중입니다.',
     'search.found': '{n}개 제품을 찾았습니다.',
     'search.empty': '일치하는 제품이 없습니다.',
 
@@ -169,6 +170,7 @@ window.KOCHI_I18N = {
     'cookie.cancel': 'Cancel',
     'cookie.save': 'Save settings',
     'cookie.saved': 'Cookie settings saved.',
+    'support.soon': 'Customer support is coming soon.',
 
     // products.html
     'btn.configure': 'Build this system',
@@ -399,6 +401,7 @@ window.KOCHI_I18N = {
     'cookie.cancel': '取消',
     'cookie.save': '保存设置',
     'cookie.saved': 'Cookie 设置已保存。',
+    'support.soon': '客服中心正在筹备中。',
 
     // products.html
     'btn.configure': '立即配置',

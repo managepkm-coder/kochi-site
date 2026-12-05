@@ -14,8 +14,9 @@
   --------------------------------------------------------- */
   const toastEl = $('.toast');
   let toastTimer;
-  const toast = (msg) => {
+  const toast = (msg, mid = false) => { // mid: 화면 가운데에 크게
     toastEl.textContent = msg;
+    toastEl.classList.toggle('toast--mid', mid);
     toastEl.classList.add('is-show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2600);
@@ -33,6 +34,12 @@
     const to = mailto((a.dataset.contactLink === 'partner' && partnerEmail) || email) || telto;
     if (to) a.href = to;
   });
+  // 연락처가 없는 동안 고객센터 버튼은 안내만 띄운다 (휴대폰 메뉴도 닫지 않는다)
+  if (!email && !tel) $$('[data-support]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toast(t('support.soon'), true);
+  }));
 
   /* ---------------------------------------------------------
      i18n (KR / EN / CN)
