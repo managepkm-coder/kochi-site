@@ -465,5 +465,5 @@
     if (params.get('q')) runSearch(params.get('q'));
   }
 
-  window.KOCHI = { t, toast, reduced };
+  window.KOCHI = { t, toast, tip: showTip, reduced };
 })();
