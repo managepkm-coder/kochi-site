@@ -662,7 +662,24 @@ html:not(.has-contact) .if-contact, html.has-contact .if-no-contact { display: n
   opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .35s, transform .35s var(--ease);
 }
 .toast.is-show { opacity: 1; transform: none; }
-.toast--mid { bottom: auto; top: 50%; translate: -50% -50%; width: max-content; max-width: calc(100vw - 40px); padding: 22px 34px; border-radius: 20px; background: #fff; color: var(--ink); box-shadow: 0 24px 70px rgba(0, 0, 0, .34), 0 0 0 1px var(--line); font-size: 17px; text-align: center; }
+
+/* ---------- 누른 자리 옆 말풍선 ---------- */
+.tip {
+  position: fixed; left: 0; top: 0; z-index: 200; width: max-content; max-width: min(320px, calc(100vw - 20px));
+  padding: 13px 18px 13px 16px; border-radius: 14px; background: #fff; color: var(--ink);
+  font-size: 14.5px; font-weight: 700; line-height: 1.45; letter-spacing: -.01em;
+  box-shadow: 0 18px 44px -10px rgba(0, 0, 0, .42), 0 0 0 1px rgba(11, 12, 14, .08);
+  display: flex; align-items: center; gap: 9px;
+  opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .25s, transform .3s var(--ease);
+}
+.tip::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(59, 240, 166, .22); }
+.tip::after { /* 버튼을 가리키는 꼬리 */
+  content: ""; position: absolute; left: var(--ax, 50%); top: -6px; width: 12px; height: 12px; margin-left: -6px;
+  background: #fff; transform: rotate(45deg); box-shadow: -1px -1px 0 rgba(11, 12, 14, .08);
+}
+.tip.is-up { transform: translateY(6px); }
+.tip.is-up::after { top: auto; bottom: -6px; box-shadow: 1px 1px 0 rgba(11, 12, 14, .08); }
+.tip.is-show { opacity: 1; transform: none; }
 
 /* ---------- Reveal on scroll ---------- */
 .js .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }

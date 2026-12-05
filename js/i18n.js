@@ -109,7 +109,7 @@ window.KOCHI_I18N = {
     'adv4.d': 'Real-time monitoring and remote control via a 7" touchscreen and mobile app.',
     'adv4.k': 'Touchscreen · App',
 
-    'scn.title': 'Six Battery Solutions',
+    'scn.title': '6-M Solutions',
     'scn.desc': 'Built around LiFePO4 batteries, with power matched to your equipment and your site.',
     'scn1.title': 'Golf Cart & RV Solution',
     'scn1.desc': 'Light, long-lasting LiFePO4 power for a full day of driving, with no watering required.',
@@ -249,7 +249,7 @@ window.KOCHI_I18N = {
     'help.title': 'Not Sure What to Choose?',
     'help.desc': 'Tell us what equipment you use and for how long each day, and we will suggest a setup. We also advise on equipment that needs a dedicated battery, such as golf carts, trucks and forklifts.',
     'help.desc0': 'If you use a lot of power, start with 48V; for lights and a fridge, 12V is enough. For equipment that needs a dedicated battery, such as golf carts, trucks and forklifts, see our solutions.',
-    'help.sol': 'See all six solutions',
+    'help.sol': 'See 6-M Solutions',
   },
 
   zh: {
@@ -340,7 +340,7 @@ window.KOCHI_I18N = {
     'adv4.d': '7 寸触摸屏与手机 APP 联动，实时监控与远程控制。',
     'adv4.k': '触摸屏 · APP',
 
-    'scn.title': '六大电池解决方案',
+    'scn.title': '6-M Solutions',
     'scn.desc': '以磷酸铁锂电池为核心，为您的设备与现场提供合适的电源方案。',
     'scn1.title': '高尔夫球车 · 房车解决方案',
     'scn1.desc': '轻便耐用的磷酸铁锂电池，满足全天行驶，无需像铅酸电池那样加水维护。',
@@ -480,6 +480,6 @@ window.KOCHI_I18N = {
     'help.title': '不确定怎么选？',
     'help.desc': '告诉我们您使用的设备和每天的使用时间，我们会为您推荐合适的配置。高尔夫球车、卡车、叉车等需要专用电池的设备也可咨询。',
     'help.desc0': '用电量大可从 48V 开始；主要使用照明和冰箱，12V 就够用。高尔夫球车、卡车、叉车等需要专用电池的设备，请查看解决方案。',
-    'help.sol': '查看六大解决方案',
+    'help.sol': '查看 6-M Solutions',
   },
 };

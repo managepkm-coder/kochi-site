@@ -14,9 +14,8 @@
   --------------------------------------------------------- */
   const toastEl = $('.toast');
   let toastTimer;
-  const toast = (msg, mid = false) => { // mid: 화면 가운데에 크게
+  const toast = (msg) => {
     toastEl.textContent = msg;
-    toastEl.classList.toggle('toast--mid', mid);
     toastEl.classList.add('is-show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2600);
@@ -34,11 +33,41 @@
     const to = mailto((a.dataset.contactLink === 'partner' && partnerEmail) || email) || telto;
     if (to) a.href = to;
   });
-  // 연락처가 없는 동안 고객센터 버튼은 안내만 띄운다 (휴대폰 메뉴도 닫지 않는다)
+
+  /* ---------------------------------------------------------
+     누른 자리 바로 옆에 뜨는 말풍선
+  --------------------------------------------------------- */
+  const tip = document.createElement('div');
+  tip.className = 'tip';
+  tip.setAttribute('role', 'status');
+  document.body.append(tip);
+  let tipTimer;
+  const hideTip = () => tip.classList.remove('is-show');
+  const showTip = (el, msg) => {
+    tip.textContent = msg;
+    tip.classList.remove('is-show');
+    const r = el.getBoundingClientRect();
+    const { offsetWidth: w, offsetHeight: h } = tip;
+    const up = r.bottom + 12 + h > innerHeight - 8; // 아래 자리가 모자라면 위에
+    const cx = r.left + r.width / 2;
+    const x = Math.min(Math.max(cx - w / 2, 10), innerWidth - w - 10);
+    tip.style.left = `${x}px`;
+    tip.style.top = `${up ? r.top - 12 - h : r.bottom + 12}px`;
+    tip.style.setProperty('--ax', `${Math.min(Math.max(cx - x, 18), w - 18)}px`);
+    tip.classList.toggle('is-up', up);
+    void tip.offsetWidth;
+    tip.classList.add('is-show');
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(hideTip, 2600);
+  };
+  window.addEventListener('scroll', hideTip, { passive: true });
+  window.addEventListener('resize', hideTip);
+
+  // 연락처가 없는 동안 고객센터·문의하기는 그 자리에 안내만 띄운다 (휴대폰 메뉴도 닫지 않는다)
   if (!email && !tel) $$('[data-support]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
-    toast(t('support.soon'), true);
+    showTip(a, t('support.soon'));
   }));
 
   /* ---------------------------------------------------------
