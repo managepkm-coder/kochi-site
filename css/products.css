@@ -11,7 +11,7 @@ html[lang="zh-CN"] main { word-break: normal; }
 .cfg-head .section-title { margin-top: 0; }
 .cfg-head .section-desc { text-wrap: balance; }
 .cfg-tabs {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: min(100%, 460px); margin: 0 auto clamp(36px, 4vw, 56px);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: min(100%, 640px); margin: 0 auto clamp(36px, 4vw, 56px);
   padding: 6px; border-radius: 22px; background: var(--surface); scroll-margin-top: 28px;
 }
 .cfg-tab { display: grid; gap: 1px; padding: 13px 12px; border-radius: 16px; text-align: center; color: var(--muted); transition: background .3s, color .3s; }
@@ -127,8 +127,8 @@ html[lang="zh-CN"] main { word-break: normal; }
 .uses { padding-bottom: clamp(84px, 10vw, 144px); }
 .uses .section-head--center { margin-bottom: clamp(28px, 3vw, 44px); }
 .uses .section-title { margin-top: 0; }
-.use-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.use-card { aspect-ratio: 8 / 5; }
+.use-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.use-card { aspect-ratio: 4 / 5; }
 
 /* =========================================================
    RESPONSIVE
@@ -157,6 +157,9 @@ html[lang="zh-CN"] main { word-break: normal; }
 }
 
 @media (max-width: 640px) {
+  .cfg-tab { padding: 11px 4px; }
+  .cfg-tab strong { font-size: 15.5px; }
+  .cfg-tab small { font-size: 12px; line-height: 1.35; }
   .why-grid { grid-template-columns: 1fr; gap: 18px; }
   .cfg-group { padding: 20px 14px 14px; margin-inline: -6px; border-radius: 20px; }
   .cfg-group-head { gap: 10px; margin-bottom: 14px; padding-inline: 4px; }

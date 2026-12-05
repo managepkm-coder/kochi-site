@@ -118,34 +118,38 @@ const aio36 = (volt) => () => {
 products['aio-48v-36-110'] = aio36('110V');
 products['aio-48v-36-220'] = aio36('220V');
 
-// 12V 3kW all-in-one
-products['aio-12v-3k'] = () => {
+// 12V / 24V 3kW all-in-one (띠 색: 12V 주황, 24V 파랑)
+const aio3k = (volt, reading, stripe, stripeSide) => () => {
   const b = box({ x: 46, y: 134, w: 264, h: 110, dx: 54, dy: 36 }, 'dark');
   const { x, y, w, h } = b;
   const cx = x + w - 58, cy = y + h / 2 + 4;
   const blades = Array.from({ length: 5 }, (_, i) => `<path transform="translate(${cx} ${cy}) rotate(${i * 72})" d="M0 0 C 8 -10, 22 -16, 30 -8 C 20 -7, 9 -3, 0 0Z" fill="#2f3339"/>`).join('');
-  return b.svg + `<rect x="${x}" y="${y}" width="${w}" height="5" fill="#e57a2e"/>` + b.sideG(`<rect x="0" y="0" width="${D}" height="5" fill="#a9561c"/>`) +
-    lcd(x + 18, y + 22, 76, 44, '13.2V', '3000W') +
+  return b.svg + `<rect x="${x}" y="${y}" width="${w}" height="5" fill="${stripe}"/>` + b.sideG(`<rect x="0" y="0" width="${D}" height="5" fill="${stripeSide}"/>`) +
+    lcd(x + 18, y + 22, 76, 44, reading, '3000W') +
     leds(x + 114, y + 32, ['#3bf0a6', '#f5a524', '#33373d']) +
-    t(x + 108, y + 58, 8, '#8a9099', '12V · 3kW', 'letter-spacing="1.2"') +
+    t(x + 108, y + 58, 8, '#8a9099', `${volt} · 3kW`, 'letter-spacing="1.2"') +
     `<circle cx="${cx}" cy="${cy}" r="38" fill="#0c0d0f" stroke="#2b2f35" stroke-width="3"/>` + blades + `<circle cx="${cx}" cy="${cy}" r="8" fill="#3a3f46"/>` +
     port(x + 120, y + h - 24) + port(x + 144, y + h - 24, '#9aa1aa') +
     brand(x + 18, y + h - 14) + sideVents(b, 4, 24, 16);
 };
+products['aio-12v-3k'] = aio3k('12V', '13.2V', '#e57a2e', '#a9561c');
+products['aio-24v-3k'] = aio3k('24V', '26.4V', '#2f80ed', '#1d5bb0');
 
-// 12V 3kW 3-in-1
-products['aio-12v-3in1'] = () => {
+// 12V / 24V 3kW 3-in-1
+const aio3in1 = (reading) => () => {
   const b = box({ x: 64, y: 124, w: 238, h: 118, dx: 50, dy: 34 }, 'light');
   const { x, y, w, h } = b;
   const terms = Array.from({ length: 6 }, (_, i) => `<rect x="${x + 112 + i * 17}" y="${y + 70}" width="13" height="16" rx="2" fill="#dfe2e6"/><circle cx="${x + 118.5 + i * 17}" cy="${y + 78}" r="3" fill="#8b929c"/>`).join('');
   return b.svg + `<rect x="${x + 10}" y="${y + 10}" width="${w - 20}" height="${h - 20}" rx="6" fill="#1b1d21"/>` +
-    lcd(x + 22, y + 22, 74, 44, '12.8V', '3kW') +
+    lcd(x + 22, y + 22, 74, 44, reading, '3kW') +
     t(x + 112, y + 38, 13, '#ffffff', '3-in-1', 'font-weight="700"') +
     t(x + 112, y + 53, 6.4, '#9aa1aa', 'INVERTER · CHARGER · MPPT', 'letter-spacing=".6"') +
     terms + brand(x + 24, y + h - 22) + leds(x + w - 50, y + h - 26, ['#3bf0a6', '#33373d'], 12) +
     b.topG(Array.from({ length: 8 }, (_, i) => `<rect x="${24 + i * 25}" y="22" width="11" height="56" rx="4" fill="#b9bec6"/>`).join('')) +
     b.sideG(`<rect x="18" y="26" width="64" height="40" rx="3" fill="#eef0f3"/><rect x="26" y="36" width="40" height="4" fill="#a7adb6"/><rect x="26" y="46" width="30" height="4" fill="#a7adb6"/>`);
 };
+products['aio-12v-3in1'] = aio3in1('12.8V');
+products['aio-24v-3in1'] = aio3in1('25.6V');
 
 // 7" smart control screen
 products['screen-7'] = () => {
@@ -200,21 +204,24 @@ products['bat-48v-118'] = () => {
     sideVents(b, 9, 30, 18);
 };
 
-// 12V batteries
-const bat12 = (cap, geo) => () => {
+// 12V / 24V batteries (아래 띠 색: 12V 빨강, 24V 파랑)
+const batBlock = (volt, cap, geo, stripe = '#c0302f') => () => {
   const b = box(geo, 'dark');
   const { x, y, w, h } = b;
   return b.svg + post(b.tp(0.1, 0.5), '#c0302f') + post(b.tp(0.9, 0.5), '#1f2125') +
-    `<rect x="${x}" y="${y + h - 7}" width="${w}" height="7" fill="#c0302f" opacity=".95"/>` +
-    t(x + 20, y + 44, 26, '#ffffff', '12V', 'font-weight="700"') +
+    `<rect x="${x}" y="${y + h - 7}" width="${w}" height="7" fill="${stripe}" opacity=".95"/>` +
+    t(x + 20, y + 44, 26, '#ffffff', volt, 'font-weight="700"') +
     t(x + 22, y + 62, 9, '#9aa1aa', `${cap} · LiFePO4`, 'letter-spacing=".8"') +
     brand(x + w - 20, y + 30, '#e9ebee', 10, 'end') +
     soc(x + 22, y + h - 28, 5, 3) + leds(x + w - 26, y + h - 25, ['#3bf0a6']) +
     sideVents(b, 4, 24, 16);
 };
+const bat12 = (cap, geo) => batBlock('12V', cap, geo);
 products['bat-12v-588'] = bat12('5.88 kWh', { x: 84, y: 136, w: 216, h: 108, dx: 48, dy: 32 });
 products['bat-12v-8'] = bat12('8 kWh', { x: 70, y: 128, w: 242, h: 118, dx: 52, dy: 34 });
 products['bat-12v-12'] = bat12('12 kWh', { x: 54, y: 114, w: 266, h: 134, dx: 56, dy: 38 });
+products['bat-24v-5'] = batBlock('24V', '5 kWh', { x: 76, y: 132, w: 230, h: 112, dx: 50, dy: 33 }, '#2f80ed');
+products['bat-24v-10'] = batBlock('24V', '10 kWh', { x: 58, y: 116, w: 262, h: 130, dx: 56, dy: 38 }, '#2f80ed');
 
 // Distribution boxes
 products['pdu-ac-6'] = () => {

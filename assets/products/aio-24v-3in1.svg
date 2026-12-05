@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<defs>
+<filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="lcd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1d17"/><stop offset="1" stop-color="#06110d"/></linearGradient>
+</defs>
+<defs>
+<linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7f9"/><stop offset="1" stop-color="#d3d7dd"/></linearGradient>
+<linearGradient id="gt" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e4e7eb"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="gs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c2c7ce"/><stop offset="1" stop-color="#a7adb6"/></linearGradient>
+</defs>
+<ellipse cx="208" cy="244" rx="158.4" ry="13" fill="#000" opacity=".28" filter="url(#sh)"/>
+<polygon points="64,124 114,90 352,90 302,124" fill="url(#gt)"/>
+<polygon points="302,124 352,90 352,208 302,242" fill="url(#gs)"/>
+<rect x="64" y="124" width="238" height="118" fill="url(#gf)"/>
+<path d="M64 124 H302 L352 90" stroke="rgba(255,255,255,.95)" stroke-width="1.2" fill="none"/>
+<path d="M302 124 V242" stroke="rgba(255,255,255,.95)" stroke-width=".8" opacity=".5" fill="none"/><rect x="74" y="134" width="218" height="98" rx="6" fill="#1b1d21"/>
+<rect x="86" y="146" width="74" height="44" rx="4" fill="url(#lcd)" stroke="#050607" stroke-width="1.5"/>
+<rect x="89" y="149" width="68" height="38" rx="2" fill="none" stroke="#3bf0a6" stroke-opacity=".12"/>
+<text x="95" y="168.88" font-family="Helvetica, Arial, sans-serif" font-size="14.08" fill="#4cf2b0" font-weight="700">25.6V</text>
+<text x="95" y="182.07999999999998" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#2fbf86" >3kW</text>
+<rect x="144" y="159.2" width="3" height="19.8" fill="#3bf0a6" opacity=".7"/>
+<rect x="149" y="164.48" width="3" height="14.520000000000001" fill="#3bf0a6" opacity=".5"/><text x="176" y="162" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" font-weight="700">3-in-1</text><text x="176" y="177" font-family="Helvetica, Arial, sans-serif" font-size="6.4" fill="#9aa1aa" letter-spacing=".6">INVERTER · CHARGER · MPPT</text><rect x="176" y="194" width="13" height="16" rx="2" fill="#dfe2e6"/><circle cx="182.5" cy="202" r="3" fill="#8b929c"/><rect x="193" y="194" width="13" height="16" rx="2" fill="#dfe2e6"/><circle cx="199.5" cy="202" r="3" fill="#8b929c"/><rect x="210" y="194" width="13" height="16" rx="2" fill="#dfe2e6"/><circle cx="216.5" cy="202" r="3" fill="#8b929c"/><rect x="227" y="194" width="13" height="16" rx="2" fill="#dfe2e6"/><circle cx="233.5" cy="202" r="3" fill="#8b929c"/><rect x="244" y="194" width="13" height="16" rx="2" fill="#dfe2e6"/><circle cx="250.5" cy="202" r="3" fill="#8b929c"/><rect x="261" y="194" width="13" height="16" rx="2" fill="#dfe2e6"/><circle cx="267.5" cy="202" r="3" fill="#8b929c"/><text x="88" y="220" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#e9ebee" font-weight="700" letter-spacing="3" text-anchor="start">KOCHI</text><circle cx="252" cy="216" r="3.2" fill="#3bf0a6"/><circle cx="252" cy="216" r="6" fill="#3bf0a6" opacity=".18"/><circle cx="264" cy="216" r="3.2" fill="#33373d"/><g transform="matrix(1 0 0.5 -0.34 64 124)"><rect x="24" y="22" width="11" height="56" rx="4" fill="#b9bec6"/><rect x="49" y="22" width="11" height="56" rx="4" fill="#b9bec6"/><rect x="74" y="22" width="11" height="56" rx="4" fill="#b9bec6"/><rect x="99" y="22" width="11" height="56" rx="4" fill="#b9bec6"/><rect x="124" y="22" width="11" height="56" rx="4" fill="#b9bec6"/><rect x="149" y="22" width="11" height="56" rx="4" fill="#b9bec6"/><rect x="174" y="22" width="11" height="56" rx="4" fill="#b9bec6"/><rect x="199" y="22" width="11" height="56" rx="4" fill="#b9bec6"/></g><g transform="matrix(0.5 -0.34 0 1 302 124)"><rect x="18" y="26" width="64" height="40" rx="3" fill="#eef0f3"/><rect x="26" y="36" width="40" height="4" fill="#a7adb6"/><rect x="26" y="46" width="30" height="4" fill="#a7adb6"/></g></svg>

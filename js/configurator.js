@@ -275,7 +275,7 @@
   mailBtn.addEventListener('click', (e) => { if (!guard()) e.preventDefault(); });
 
   /* ---------------------------------------------------------
-     48V / 12V 탭
+     48V / 24V / 12V 탭
   --------------------------------------------------------- */
   const setSys = (next) => {
     sys = next;
@@ -292,14 +292,14 @@
     b.addEventListener('click', () => setSys(b.dataset.sys));
     b.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      const to = tabs[(i + 1) % tabs.length];
+      const to = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
       setSys(to.dataset.sys);
       to.focus();
     });
   });
 
   /* ---------------------------------------------------------
-     주소로 바로 열기: #48v · #12v 는 탭, #p1 ~ #p15 는 그 제품을 고른 상태
+     주소로 바로 열기: #48v · #24v · #12v 는 탭, #p1 ~ #p19 는 그 제품을 고른 상태
   --------------------------------------------------------- */
   const openHash = (hash, smooth) => {
     const key = hash.slice(1);
@@ -315,7 +315,7 @@
     setSys(input.closest('.cfg-panel').id.replace('panel-', ''));
     input.closest('.cfg-group').scrollIntoView({ behavior, block: 'start' });
   };
-  $$('a[href="#48v"], a[href="#12v"]').forEach((a) => a.addEventListener('click', (e) => {
+  $$('a[href^="#"]').filter((a) => tabs.some((b) => `#${b.dataset.sys}` === a.getAttribute('href'))).forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
     history.replaceState(null, '', a.getAttribute('href'));
     openHash(a.getAttribute('href'), true);
