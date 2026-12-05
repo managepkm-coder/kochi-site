@@ -433,17 +433,28 @@ html[lang="en"] .hero-title { max-width: 14em; letter-spacing: -.03em; }
 /* =========================================================
    SYSTEM HIGHLIGHTS
    ========================================================= */
-.system-row { background: var(--surface); padding: clamp(72px, 9vw, 130px) 0; }
-.system-row--alt { background: #fff; }
+.system { background: var(--surface); padding: clamp(64px, 7vw, 104px) 0 clamp(72px, 8vw, 120px); }
+.sys-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: clamp(28px, 3vw, 44px); }
+.sys-tabs { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+.sys-tab { height: 46px; padding: 0 26px; border-radius: 999px; font-size: 15.5px; font-weight: 700; color: var(--muted); white-space: nowrap; transition: background .3s, color .3s; }
+.sys-tab:hover { color: var(--ink); }
+.sys-tab.is-active { background: var(--ink); color: #fff; }
+.sys-arrows { display: flex; gap: 8px; }
+.sys-arrow {
+  width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; border: 1px solid var(--line); transition: background .3s, color .3s, border-color .3s;
+}
+.sys-arrow svg { width: 18px; height: 18px; }
+.sys-arrow:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.sys-track { display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.sys-track::-webkit-scrollbar { display: none; }
+.sys-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
 .system-grid { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: clamp(32px, 5vw, 84px); }
-.system-grid--reverse { grid-template-columns: 7fr 5fr; }
-.system-grid--reverse .system-copy { order: 2; }
 .system-tag {
   display: inline-flex; align-items: center; gap: 9px;
   padding: 7px 15px 7px 11px; border-radius: 999px; background: #fff; border: 1px solid var(--line);
   font-size: 13px; font-weight: 700; color: var(--muted);
 }
-.system-row--alt .system-tag { background: var(--surface); }
 .system-tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(59, 240, 166, .22); animation: pulse 2.2s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(59, 240, 166, .06); } }
 .system-title { font-size: clamp(30px, 3.6vw, 52px); font-weight: 800; letter-spacing: -.03em; line-height: 1.16; margin: 22px 0 18px; }
@@ -460,7 +471,6 @@ html[lang="en"] .hero-title { max-width: 14em; letter-spacing: -.03em; }
   background: radial-gradient(120% 90% at 30% 20%, #fff 0%, #eef0f3 70%);
   border: 1px solid var(--line); padding: 8px;
 }
-.system-row--alt .system-visual { background: radial-gradient(120% 90% at 70% 20%, #fafbfc 0%, #eceef1 70%); }
 .system-visual svg { width: 100%; height: auto; }
 .system-visual image { transition: transform .8s var(--ease); transform-box: fill-box; transform-origin: center; }
 .system-visual:hover image { transform: translateY(-5px); }
@@ -679,8 +689,7 @@ html:not(.has-contact) .if-contact, html.has-contact .if-no-contact { display: n
 }
 
 @media (max-width: 1024px) {
-  .system-grid, .system-grid--reverse { grid-template-columns: 1fr; }
-  .system-grid--reverse .system-copy { order: 0; }
+  .system-grid { grid-template-columns: 1fr; }
   .system-copy { max-width: 640px; }
   .footer-grid { grid-template-columns: repeat(4, 1fr); }
   .footer-brand { grid-column: 1 / -1; }
@@ -730,6 +739,9 @@ html:not(.has-contact) .if-contact, html.has-contact .if-no-contact { display: n
   .scn-card { width: 84vw; scroll-snap-align: center; }
   .js .scn-card.reveal { opacity: 1; transform: none; } /* 옆 카드가 살짝 보여야 스와이프할 수 있음을 알 수 있다 */
   .spec-list dt { font-size: 21px; }
+  .sys-tabs { flex: 1; }
+  .sys-tab { flex: 1; padding: 0 8px; }
+  .sys-arrows { display: none; } /* 손가락으로 넘긴다 */
   .partner-actions .btn { flex: 1 1 auto; }
 }
 

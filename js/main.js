@@ -307,6 +307,52 @@
   })();
 
   /* ---------------------------------------------------------
+     48V / 12V system slider: tabs, arrows, swipe
+  --------------------------------------------------------- */
+  (() => {
+    const track = $('.sys-track');
+    if (!track) return;
+    const slides = $$('.sys-slide', track);
+    const tabs = $$('.sys-tab');
+    let idx = 0;
+    let target = null; // 버튼으로 넘기는 동안의 목적지. 도착할 때까지 스크롤 위치로 탭을 바꾸지 않는다
+
+    const mark = (i) => {
+      idx = i;
+      slides.forEach((s, k) => { s.inert = k !== i; });
+      tabs.forEach((b, k) => {
+        b.classList.toggle('is-active', k === i);
+        b.setAttribute('aria-selected', String(k === i));
+        b.tabIndex = k === i ? 0 : -1;
+      });
+    };
+    const goTo = (i) => {
+      target = (i + slides.length) % slides.length;
+      mark(target);
+      track.scrollTo({ left: target * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+    };
+
+    tabs.forEach((b, k) => {
+      b.addEventListener('click', () => goTo(k));
+      b.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        goTo(k + (e.key === 'ArrowRight' ? 1 : -1));
+        tabs[idx].focus();
+      });
+    });
+    $$('.sys-arrow').forEach((b) => b.addEventListener('click', () => goTo(idx + Number(b.dataset.step))));
+
+    ['touchstart', 'wheel'].forEach((ev) => track.addEventListener(ev, () => { target = null; }, { passive: true }));
+    track.addEventListener('scroll', () => {
+      const at = Math.round(track.scrollLeft / track.clientWidth);
+      if (target !== null && at !== target) return;
+      if (at !== idx) mark(at);
+    }, { passive: true });
+    mark(0);
+  })();
+
+  /* ---------------------------------------------------------
      Reveal on scroll (staggered within groups)
   --------------------------------------------------------- */
   const reveals = $$('.reveal');
