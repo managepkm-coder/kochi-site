@@ -343,7 +343,7 @@
   })();
 
   /* ---------------------------------------------------------
-     48V / 12V system slider: tabs, arrows, swipe
+     48V / 36V / 24V / 12V system slider: tabs, arrows, swipe
   --------------------------------------------------------- */
   (() => {
     const track = $('.sys-track');

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>제품 구성 — KOCHI</title>
-  <meta name="description" content="48V, 24V, 12V 중에서 고르고 일체형 유닛, 배터리, 배전함을 조합해 나만의 전원 시스템 구성표를 만들어 보세요." />
+  <meta name="description" content="48V, 36V, 24V, 12V 중에서 고르고 일체형 유닛, 배터리, 배전함을 조합해 나만의 전원 시스템 구성표를 만들어 보세요." />
   <meta name="theme-color" content="#0b0c0e" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0c0e'/%3E%3Cpath d='M18 5 9 18h6l-2 9 10-14h-6l1-8Z' fill='%233bf0a6'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -177,6 +177,7 @@
 
         <div class="cfg-tabs" role="tablist" aria-labelledby="cfg-title">
           <button class="cfg-tab is-active" type="button" role="tab" id="tab-48v" aria-controls="panel-48v" aria-selected="true" data-sys="48v"><strong data-i18n="cfg.tab48">48V 시스템</strong><small data-i18n="cfg.tab48.d">대형 RV · 요트</small></button>
+          <button class="cfg-tab" type="button" role="tab" id="tab-36v" aria-controls="panel-36v" aria-selected="false" tabindex="-1" data-sys="36v"><strong data-i18n="cfg.tab36">36V 시스템</strong><small data-i18n="cfg.tab36.d">골프카트 · 보트</small></button>
           <button class="cfg-tab" type="button" role="tab" id="tab-24v" aria-controls="panel-24v" aria-selected="false" tabindex="-1" data-sys="24v"><strong data-i18n="cfg.tab24">24V 시스템</strong><small data-i18n="cfg.tab24.d">트럭 · 중형 RV</small></button>
           <button class="cfg-tab" type="button" role="tab" id="tab-12v" aria-controls="panel-12v" aria-selected="false" tabindex="-1" data-sys="12v"><strong data-i18n="cfg.tab12">12V 시스템</strong><small data-i18n="cfg.tab12.d">캠핑카 · 카라반</small></button>
         </div>
@@ -276,6 +277,88 @@
                 <span class="opt-card">
                   <span class="opt-media"><img src="assets/products/pdu-6-6-6.svg" alt="" loading="lazy" /></span>
                   <span class="opt-body"><span class="p-tag">6 + 6 + 6CH</span><strong class="opt-name" data-i18n="p15">6+6+6채널 배전함</strong><small class="opt-desc" data-i18n="p15.d">6채널씩 세 묶음, 모두 18채널</small></span>
+                </span></label>
+            </div>
+          </section>
+          </div>
+
+          <div class="cfg-panel" role="tabpanel" id="panel-36v" aria-labelledby="tab-36v" hidden>
+          <section class="why" aria-labelledby="why-36v">
+            <h3 class="why-title" id="why-36v" data-i18n="why.36v.title">36V를 고르는 이유</h3>
+            <ul class="why-grid">
+              <li><h4 data-i18n="why.36v.1.t">골프카트·보트 전압 그대로</h4><p data-i18n="why.36v.1.d">골프카트와 보트용 전기 모터는 36V를 많이 씁니다. 장비 전압 그대로 연결합니다.</p></li>
+              <li><h4 data-i18n="why.36v.2.t">12V의 3분의 1인 전류</h4><p data-i18n="why.36v.2.d">같은 출력이면 전류가 12V의 3분의 1입니다. 같은 전선에서 생기는 손실은 9분의 1로 줄어듭니다.</p></li>
+              <li><h4 data-i18n="why.36v.3.t">가볍고 알맞은 크기</h4><p data-i18n="why.36v.3.d">48V까지는 필요 없는 소형 차량과 보트에 더 작고 가볍게 꾸밀 수 있습니다.</p></li>
+            </ul>
+          </section>
+          <section class="cfg-group" role="radiogroup" aria-labelledby="g-36v-aio" data-kind="req">
+            <header class="cfg-group-head">
+              <span class="cfg-step" aria-hidden="true">1</span>
+              <div><h3 class="cfg-group-title" id="g-36v-aio" data-i18n="cfg.g.aio">일체형 유닛</h3><p data-i18n="cfg.g.aio.d">인버터와 충전기를 담은 시스템의 중심입니다.</p></div>
+              <span class="cfg-badge cfg-badge--req" data-i18n="cfg.req">필수 1개 선택</span>
+            </header>
+            <div class="opt-grid">
+              <label class="opt"><input class="opt-input" type="radio" name="36v-aio" value="p20" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/aio-36v-3k.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">36V · 3kW</span><strong class="opt-name" data-i18n="p20">36V 3kW 일체형</strong><small class="opt-desc" data-i18n="p20.d">골프카트·보트 배터리로 가전용 전원까지 쓸 때</small></span>
+                </span></label>
+              <label class="opt"><input class="opt-input" type="radio" name="36v-aio" value="p21" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/aio-36v-3in1.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">36V · 3kW · 3-in-1</span><strong class="opt-name" data-i18n="p21">36V 3kW 3-in-1 일체형</strong><small class="opt-desc" data-i18n="p5.d">인버터·충전·태양광(MPPT)까지 하나로 끝내고 싶을 때</small></span>
+                </span></label>
+            </div>
+          </section>
+          <section class="cfg-group" role="radiogroup" aria-labelledby="g-36v-ctrl" data-kind="inc">
+            <header class="cfg-group-head">
+              <span class="cfg-step" aria-hidden="true">2</span>
+              <div><h3 class="cfg-group-title" id="g-36v-ctrl" data-i18n="cfg.g.ctrl">스마트 제어 화면</h3><p data-i18n="cfg.g.ctrl.d">시스템 상태를 보고 조작하는 화면입니다.</p></div>
+              <span class="cfg-badge cfg-badge--inc" data-i18n="cfg.inc">기본 포함</span>
+            </header>
+            <div class="opt-grid">
+              <label class="opt"><input class="opt-input" type="radio" name="36v-ctrl" value="p6" checked />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/screen-7.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">7&quot; TOUCH · APP</span><strong class="opt-name" data-i18n="p6">7인치 스마트 제어 화면</strong><small class="opt-desc" data-i18n="p6.d">배터리 잔량과 전력 흐름을 화면과 앱에서 확인</small></span>
+                </span></label>
+            </div>
+          </section>
+          <section class="cfg-group" role="radiogroup" aria-labelledby="g-36v-bat" data-kind="req">
+            <header class="cfg-group-head">
+              <span class="cfg-step" aria-hidden="true">3</span>
+              <div><h3 class="cfg-group-title" id="g-36v-bat" data-i18n="cfg.g.bat">배터리</h3><p data-i18n="cfg.g.bat.d">인산철(LiFePO4) 배터리 용량을 고릅니다.</p></div>
+              <span class="cfg-badge cfg-badge--req" data-i18n="cfg.req">필수 1개 선택</span>
+            </header>
+            <div class="opt-grid">
+              <label class="opt"><input class="opt-input" type="radio" name="36v-bat" value="p22" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/bat-36v-4.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">36V · 4kWh</span><strong class="opt-name" data-i18n="p22">36V 4kWh 배터리</strong><small class="opt-desc" data-i18n="p22.d">하루 라운딩이나 짧은 항해에 알맞은 용량</small></span>
+                </span></label>
+              <label class="opt"><input class="opt-input" type="radio" name="36v-bat" value="p23" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/bat-36v-8.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">36V · 8kWh</span><strong class="opt-name" data-i18n="p23">36V 8kWh 배터리</strong><small class="opt-desc" data-i18n="p23.d">오래 달리거나 전기 장비를 많이 쓸 때</small></span>
+                </span></label>
+            </div>
+          </section>
+          <section class="cfg-group" role="group" aria-labelledby="g-36v-pdu" data-kind="opt">
+            <header class="cfg-group-head">
+              <span class="cfg-step" aria-hidden="true">4</span>
+              <div><h3 class="cfg-group-title" id="g-36v-pdu" data-i18n="cfg.g.pdu">배전함</h3><p data-i18n="cfg.g.pdu.d">회로가 많을 때 더합니다. 여러 개를 골라도 됩니다.</p></div>
+              <span class="cfg-badge cfg-badge--opt" data-i18n="cfg.opt">선택 사항</span>
+            </header>
+            <div class="opt-grid">
+              <label class="opt"><input class="opt-input" type="checkbox" name="36v-pdu" value="p13" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/pdu-ac-6.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">AC · 6CH</span><strong class="opt-name" data-i18n="p13">6채널 AC 배전함</strong><small class="opt-desc" data-i18n="p13.d">AC 회로 6개를 나누어 보호</small></span>
+                </span></label>
+              <label class="opt"><input class="opt-input" type="checkbox" name="36v-pdu" value="p14" />
+                <span class="opt-card">
+                  <span class="opt-media"><img src="assets/products/pdu-dc-8.svg" alt="" loading="lazy" /></span>
+                  <span class="opt-body"><span class="p-tag">DC · 8CH</span><strong class="opt-name" data-i18n="p14">8채널 DC 배전함</strong><small class="opt-desc" data-i18n="p14.d">DC 회로 8개를 나누어 보호</small></span>
                 </span></label>
             </div>
           </section>
@@ -479,6 +562,15 @@
             </div>
           </li>
           <li class="scn-card use-card reveal">
+            <img src="assets/photos/sol-cart.jpg" alt="나란히 서 있는 골프카트" loading="lazy" />
+            <div class="scn-body">
+              <p class="scn-label">36V SYSTEM</p>
+              <h3 data-i18n="uses.4.t">골프카트와 소형 보트</h3>
+              <p data-i18n="uses.4.d">36V로 움직이는 골프카트나 보트라면 장비 전압 그대로 전원을 더할 수 있습니다.</p>
+              <a class="btn btn--glass btn--sm" href="#36v"><span data-i18n="uses.4.b">36V로 구성하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </li>
+          <li class="scn-card use-card reveal">
             <img src="assets/photos/sol-truck.jpg" alt="고속도로를 달리는 화물 트럭" loading="lazy" />
             <div class="scn-body">
               <p class="scn-label">24V SYSTEM</p>
@@ -506,7 +598,7 @@
       <div class="container partner-inner reveal">
         <h2 class="partner-title" id="help-title" data-i18n="help.title">무엇을 골라야 할지 모르겠다면</h2>
         <p class="partner-desc if-contact" data-i18n="help.desc">쓰시는 장비와 하루 사용 시간만 알려 주세요. 담당자가 알맞은 구성을 제안합니다. 골프카트, 트럭, 지게차처럼 전용 배터리가 필요한 장비도 상담해 드립니다.</p>
-        <p class="partner-desc if-no-contact" data-i18n="help.desc0">전기를 많이 쓴다면 48V, 24V 전기를 쓰는 트럭과 중형 차량이라면 24V, 조명과 냉장고 정도라면 12V로 시작해 보세요. 골프카트, 트럭, 지게차처럼 전용 배터리가 필요한 장비는 솔루션에서 볼 수 있습니다.</p>
+        <p class="partner-desc if-no-contact" data-i18n="help.desc0">전기를 많이 쓴다면 48V, 골프카트와 소형 보트라면 36V, 24V 전기를 쓰는 트럭과 중형 차량이라면 24V, 조명과 냉장고 정도라면 12V로 시작해 보세요. 골프카트, 트럭, 지게차처럼 전용 배터리가 필요한 장비는 솔루션에서 볼 수 있습니다.</p>
         <div class="partner-actions">
           <a class="btn btn--light if-contact" data-contact-link="email"><span data-i18n="btn.contact">문의하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn--outline-light" href="platforms.html"><span data-i18n="help.sol">6-M Solutions 보기</span></a>

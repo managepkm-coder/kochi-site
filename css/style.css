@@ -775,7 +775,8 @@ html:not(.has-contact) .if-contact, html.has-contact .if-no-contact { display: n
   .js .scn-card.reveal { opacity: 1; transform: none; } /* 옆 카드가 살짝 보여야 스와이프할 수 있음을 알 수 있다 */
   .spec-list dt { font-size: 21px; }
   .sys-tabs { flex: 1; }
-  .sys-tab { flex: 1; padding: 0 8px; }
+  .sys-tab { position: relative; flex: 1; padding: 0 4px; }
+  .sys-tab-w { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* 휴대폰은 "48V"만 보이고, 화면 읽기 프로그램은 "48V 시스템"으로 읽는다 */
   .sys-arrows { display: none; } /* 손가락으로 넘긴다 */
   .partner-actions .btn { flex: 1 1 auto; }
 }

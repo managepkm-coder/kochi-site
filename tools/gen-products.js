@@ -118,7 +118,7 @@ const aio36 = (volt) => () => {
 products['aio-48v-36-110'] = aio36('110V');
 products['aio-48v-36-220'] = aio36('220V');
 
-// 12V / 24V 3kW all-in-one (띠 색: 12V 주황, 24V 파랑)
+// 12V / 24V / 36V 3kW all-in-one (띠 색: 12V 주황, 24V 파랑, 36V 보라)
 const aio3k = (volt, reading, stripe, stripeSide) => () => {
   const b = box({ x: 46, y: 134, w: 264, h: 110, dx: 54, dy: 36 }, 'dark');
   const { x, y, w, h } = b;
@@ -134,8 +134,9 @@ const aio3k = (volt, reading, stripe, stripeSide) => () => {
 };
 products['aio-12v-3k'] = aio3k('12V', '13.2V', '#e57a2e', '#a9561c');
 products['aio-24v-3k'] = aio3k('24V', '26.4V', '#2f80ed', '#1d5bb0');
+products['aio-36v-3k'] = aio3k('36V', '39.6V', '#8b5cf6', '#6338c9');
 
-// 12V / 24V 3kW 3-in-1
+// 12V / 24V / 36V 3kW 3-in-1
 const aio3in1 = (reading) => () => {
   const b = box({ x: 64, y: 124, w: 238, h: 118, dx: 50, dy: 34 }, 'light');
   const { x, y, w, h } = b;
@@ -150,6 +151,7 @@ const aio3in1 = (reading) => () => {
 };
 products['aio-12v-3in1'] = aio3in1('12.8V');
 products['aio-24v-3in1'] = aio3in1('25.6V');
+products['aio-36v-3in1'] = aio3in1('38.4V');
 
 // 7" smart control screen
 products['screen-7'] = () => {
@@ -204,7 +206,7 @@ products['bat-48v-118'] = () => {
     sideVents(b, 9, 30, 18);
 };
 
-// 12V / 24V batteries (아래 띠 색: 12V 빨강, 24V 파랑)
+// 12V / 24V / 36V batteries (아래 띠 색: 12V 빨강, 24V 파랑, 36V 보라)
 const batBlock = (volt, cap, geo, stripe = '#c0302f') => () => {
   const b = box(geo, 'dark');
   const { x, y, w, h } = b;
@@ -222,6 +224,8 @@ products['bat-12v-8'] = bat12('8 kWh', { x: 70, y: 128, w: 242, h: 118, dx: 52, 
 products['bat-12v-12'] = bat12('12 kWh', { x: 54, y: 114, w: 266, h: 134, dx: 56, dy: 38 });
 products['bat-24v-5'] = batBlock('24V', '5 kWh', { x: 76, y: 132, w: 230, h: 112, dx: 50, dy: 33 }, '#2f80ed');
 products['bat-24v-10'] = batBlock('24V', '10 kWh', { x: 58, y: 116, w: 262, h: 130, dx: 56, dy: 38 }, '#2f80ed');
+products['bat-36v-4'] = batBlock('36V', '4 kWh', { x: 80, y: 134, w: 224, h: 110, dx: 50, dy: 33 }, '#8b5cf6');
+products['bat-36v-8'] = batBlock('36V', '8 kWh', { x: 64, y: 122, w: 250, h: 124, dx: 54, dy: 36 }, '#8b5cf6');
 
 // Distribution boxes
 products['pdu-ac-6'] = () => {

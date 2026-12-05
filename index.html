@@ -353,8 +353,10 @@
     <section class="system" id="system" aria-label="시스템 소개">
       <div class="container sys-bar">
         <div class="sys-tabs" role="tablist" aria-label="시스템 선택">
-          <button class="sys-tab is-active" type="button" role="tab" id="sys-tab-48v" aria-controls="sys-48v" aria-selected="true" data-i18n="cfg.tab48">48V 시스템</button>
-          <button class="sys-tab" type="button" role="tab" id="sys-tab-12v" aria-controls="sys-12v" aria-selected="false" tabindex="-1" data-i18n="cfg.tab12">12V 시스템</button>
+          <button class="sys-tab is-active" type="button" role="tab" id="sys-tab-48v" aria-controls="sys-48v" aria-selected="true"><span>48V</span> <span class="sys-tab-w" data-i18n="sys.word">시스템</span></button>
+          <button class="sys-tab" type="button" role="tab" id="sys-tab-36v" aria-controls="sys-36v" aria-selected="false" tabindex="-1"><span>36V</span> <span class="sys-tab-w" data-i18n="sys.word">시스템</span></button>
+          <button class="sys-tab" type="button" role="tab" id="sys-tab-24v" aria-controls="sys-24v" aria-selected="false" tabindex="-1"><span>24V</span> <span class="sys-tab-w" data-i18n="sys.word">시스템</span></button>
+          <button class="sys-tab" type="button" role="tab" id="sys-tab-12v" aria-controls="sys-12v" aria-selected="false" tabindex="-1"><span>12V</span> <span class="sys-tab-w" data-i18n="sys.word">시스템</span></button>
         </div>
         <div class="sys-arrows">
           <button class="sys-arrow" type="button" data-step="-1" aria-label="이전 시스템"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -398,6 +400,88 @@
             <figcaption class="visual-legend">
               <span><i class="dot dot--dc"></i>DC 48V</span>
               <span><i class="dot dot--ac"></i>AC 110/220V</span>
+              <span><i class="dot dot--data"></i>CAN · RS485</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <!-- 36V -->
+      <div class="sys-slide" id="sys-36v" role="tabpanel" aria-labelledby="sys-tab-36v">
+        <div class="container system-grid">
+          <div class="system-copy">
+            <p class="system-tag"><i></i><span data-i18n="sys4.tag">골프카트·레저 전력</span></p>
+            <h2 class="system-title" data-i18n="sys4.title">36V 전천후 전원 시스템</h2>
+            <p class="system-desc" data-i18n="sys4.desc">골프카트와 소형 보트를 위한 36V 전력 코어. 장비 전압 그대로 이어, 이동과 레저에 필요한 전력을 가볍게 공급합니다.</p>
+            <dl class="spec-list">
+              <div><dt>3<small>kW</small></dt><dd data-i18n="sys1.s1">정격 출력</dd></div>
+              <div><dt>8<small>kWh</small></dt><dd data-i18n="sys1.s2">단일 모듈 최대 용량</dd></div>
+              <div><dt>36<small>V</small></dt><dd data-i18n="sys4.s3">골프카트·보트 전압 그대로</dd></div>
+            </dl>
+            <a class="btn btn--dark" href="products.html#36v"><span data-i18n="btn.configure">직접 구성하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <figure class="system-visual" aria-label="36V 시스템 구성도: 스마트 제어 화면, 36V 일체형 유닛, 36V 배터리, DC 배전함">
+            <svg viewBox="0 0 640 470" role="img" aria-hidden="true">
+              <defs>
+                <pattern id="grid36" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#0b0c0e" stroke-opacity=".06"/></pattern>
+              </defs>
+              <rect width="640" height="470" fill="url(#grid36)"/>
+              <g class="cables">
+                <path class="cable" d="M520 160 C 500 205, 450 215, 400 205"/>
+                <path class="cable" d="M355 304 C 350 280, 330 270, 322 248"/>
+                <path class="cable cable--ac" d="M170 248 C 162 270, 145 275, 135 294"/>
+                <path class="flow flow--data" d="M520 160 C 500 205, 450 215, 400 205"/>
+                <path class="flow flow--rev" d="M355 304 C 350 280, 330 270, 322 248"/>
+                <path class="flow flow--ac" d="M170 248 C 162 270, 145 275, 135 294"/>
+              </g>
+              <image href="assets/products/screen-7.svg" x="410" y="14" width="220" height="165"/>
+              <image href="assets/products/aio-36v-3in1.svg" x="40" y="6" width="400" height="300"/>
+              <image href="assets/products/bat-36v-8.svg" x="300" y="228" width="320" height="240"/>
+              <image href="assets/products/pdu-dc-8.svg" x="0" y="248" width="250" height="188"/>
+            </svg>
+            <figcaption class="visual-legend">
+              <span><i class="dot dot--dc"></i>DC 36V</span>
+              <span><i class="dot dot--ac"></i>AC 220V</span>
+              <span><i class="dot dot--data"></i>CAN · RS485</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <!-- 24V -->
+      <div class="sys-slide" id="sys-24v" role="tabpanel" aria-labelledby="sys-tab-24v">
+        <div class="container system-grid">
+          <div class="system-copy">
+            <p class="system-tag"><i></i><span data-i18n="sys3.tag">운송·상용차 전력</span></p>
+            <h2 class="system-title" data-i18n="sys3.title">24V 전천후 전원 시스템</h2>
+            <p class="system-desc" data-i18n="sys3.desc">트럭과 중형 차량을 위한 24V 전력 코어. 차량 전기와 바로 이어, 시동을 끈 뒤에도 냉난방과 가전에 전력을 공급합니다.</p>
+            <dl class="spec-list">
+              <div><dt>3<small>kW</small></dt><dd data-i18n="sys1.s1">정격 출력</dd></div>
+              <div><dt>10<small>kWh</small></dt><dd data-i18n="sys1.s2">단일 모듈 최대 용량</dd></div>
+              <div><dt>24<small>V</small></dt><dd data-i18n="sys3.s3">트럭 차량 전기와 직결</dd></div>
+            </dl>
+            <a class="btn btn--dark" href="products.html#24v"><span data-i18n="btn.configure">직접 구성하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <figure class="system-visual" aria-label="24V 시스템 구성도: 스마트 제어 화면, 24V 일체형 유닛, 24V 배터리, AC 배전함">
+            <svg viewBox="0 0 640 470" role="img" aria-hidden="true">
+              <defs>
+                <pattern id="grid24" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#0b0c0e" stroke-opacity=".06"/></pattern>
+              </defs>
+              <rect width="640" height="470" fill="url(#grid24)"/>
+              <g class="cables">
+                <path class="cable" d="M120 160 C 140 205, 200 215, 250 205"/>
+                <path class="cable" d="M285 304 C 290 280, 310 270, 318 248"/>
+                <path class="cable cable--ac" d="M470 248 C 478 270, 495 275, 505 294"/>
+                <path class="flow flow--data" d="M120 160 C 140 205, 200 215, 250 205"/>
+                <path class="flow flow--rev" d="M285 304 C 290 280, 310 270, 318 248"/>
+                <path class="flow flow--ac" d="M470 248 C 478 270, 495 275, 505 294"/>
+              </g>
+              <image href="assets/products/screen-7.svg" x="10" y="14" width="220" height="165"/>
+              <image href="assets/products/aio-24v-3k.svg" x="200" y="6" width="400" height="300"/>
+              <image href="assets/products/bat-24v-10.svg" x="0" y="228" width="320" height="240"/>
+              <image href="assets/products/pdu-ac-6.svg" x="390" y="248" width="250" height="188"/>
+            </svg>
+            <figcaption class="visual-legend">
+              <span><i class="dot dot--dc"></i>DC 24V</span>
+              <span><i class="dot dot--ac"></i>AC 220V</span>
               <span><i class="dot dot--data"></i>CAN · RS485</span>
             </figcaption>
           </figure>
