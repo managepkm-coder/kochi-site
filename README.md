@@ -14,16 +14,17 @@ index.html              메인 페이지 (기본 언어: 한국어)
 products.html           제품 구성 페이지 — 48V/36V/24V/12V 부품을 골라 구성표 이미지를 저장
 about.html              회사소개 — 합작 구조, 사명·비전·가치, 하는 일, 파트너 모집
 support.html            자료실 — 설명서·배선도 목록(분류·검색), 파일이 없으면 "준비 중"
-platforms.html          솔루션(6-M Solutions) — 여섯 현장 소개, M은 Module
+platforms.html          솔루션(6-M Solutions) — 여섯 현장 소개, 모듈 구간(6-M Solutions)
 contact.html            문의하기 — 문의 양식(이메일이 정해지면 메일 앱으로 보냄)
+news.html               뉴스·공지 — 글 목록(분류·검색), 제목을 누르면 본문이 펼쳐짐
 css/style.css           디자인 토큰(:root), 공통·메인 섹션 스타일, 하위 페이지 상단(page-hero), 반응형 브레이크포인트
 css/products.css        제품 구성 페이지 전용 스타일
-css/pages.css           회사소개·자료실·솔루션·문의하기 페이지 스타일
+css/pages.css           회사소개·자료실·솔루션·문의하기·뉴스·공지 페이지 스타일
 js/i18n.js              EN / CN 번역 사전 (KR은 HTML 본문이 기본값)
 js/contact.js           연락처(이메일·전화번호) — 여기 한 곳만 고치면 됨
 js/main.js              모든 페이지 공통: 헤더·드로어·검색·언어·쿠키 설정·말풍선 안내 / 메인 전용: 히어로 슬라이더·제품 레일·필터
 js/configurator.js      제품 구성 페이지 전용: 탭·구성표·이미지 저장·메일 문의
-js/pages.js             자료실(분류·검색·준비 중 안내)과 문의하기(양식) 전용
+js/pages.js             자료실(분류·검색·준비 중 안내), 문의하기(양식), 뉴스·공지(분류·검색·펼치기) 전용
 assets/products/*.svg   제품 일러스트 플레이스홀더 (400×300, 실제 사진으로 교체)
 assets/photos/*.jpg     히어로·솔루션·파트너 배경 사진 (Unsplash)
 deploy/                 수동 업로드 스크립트(deploy.sh) · nginx 설정 예시(nginx-kochi.conf)
@@ -35,7 +36,7 @@ serve.js                로컬 미리보기용 정적 서버
 
 1. 헤더(GNB) — 로고, 메뉴 6종, 제품 메가메뉴, 솔루션 드롭다운, 검색, CN / EN / KR 전환, 고객센터 CTA, 모바일 드로어
 2. 히어로 — 3장 자동 슬라이드(진행 바, 좌우 버튼, 스와이프, 키보드 ←/→)
-3. 제품 라인업 — 15개 제품 가로 레일(드래그·스냅·화살표·진행 바) + 분류 필터
+3. 제품 라인업 — 23개 제품 가로 레일(드래그·스냅·화살표·진행 바) + 분류 필터. 분류 안에서는 48V → 36V → 24V → 12V 순서
 4. 솔루션 — 카드 6개: 골프카트·RV카트 / 트럭 / 지게차 / ESS·UPS / 나트륨 배터리 / 선박 (PC 3열, 태블릿 2열, 모바일 가로 스와이프). 메뉴와 푸터의 솔루션 링크는 솔루션 페이지의 각 현장(`platforms.html#sol-…`)으로 이동
 5. 시스템 하이라이트 — 48V / 36V / 24V / 12V 시스템 구성도(전류 흐름 애니메이션). 탭, 화살표, 손가락 밀기로 넘기는 슬라이드. 휴대폰에서는 탭에 전압만 보이고 "시스템"은 화면 낭독기에만 읽힘(`.sys-tab-w`)
 6. 핵심 강점 — 4열 카드
@@ -59,11 +60,13 @@ serve.js                로컬 미리보기용 정적 서버
 | --- | --- | --- |
 | `about.html` | 회사소개 | 숫자 띠, 회사 소개, 코리아비티에스 + 엘리트 = KOCHI, 사명·비전·가치, 하는 일 3가지, 파트너 모집 |
 | `support.html` | 자료실 | 자료 10개 목록, 분류 칩과 이름 검색, 찾는 자료가 없을 때 안내 |
-| `platforms.html` | 솔루션 | 여섯 현장(`#sol-cart`, `#sol-truck`, `#sol-forklift`, `#sol-ess`, `#sol-sodium`, `#sol-marine`)과 "M은 Module" |
+| `platforms.html` | 솔루션 | 여섯 현장(`#sol-cart`, `#sol-truck`, `#sol-forklift`, `#sol-ess`, `#sol-sodium`, `#sol-marine`)과 모듈 구간(WHY 6-M Solutions) |
 | `contact.html` | 문의하기 | 이름·회사·전화·이메일·문의 분야·내용 양식, 연락처 카드, 바로가기 |
+| `news.html` | (바닥의 회사 › 뉴스·공지) | 글 5개(공지·뉴스), 고정 글, 분류 칩과 검색, 제목을 누르면 본문이 펼쳐짐 |
 
 - **자료 올리기**: PDF를 `assets/downloads/`에 넣고, `support.html`에서 그 자료의 `<li class="doc" … data-file="">`에 `data-file="assets/downloads/파일이름.pdf"`라고 적으면 "준비 중" 표시가 사라지고 미리보기(새 창)와 다운로드가 열립니다. 비어 있으면 누른 자리에 "이 자료는 준비 중입니다." 안내가 뜹니다. 자료를 더 넣을 때는 `li.doc` 하나를 복사하고 `data-cat`(aio, bat, pdu, ctrl, wiring, catalog)과 제목 번역 키를 맞춥니다.
 - **바로 열기 주소**: `support.html?cat=wiring`은 그 분류만, `contact.html?topic=partner`는 문의 분야(product, solution, support, partner, etc)를 고른 상태로 엽니다.
+- **뉴스·공지 글 올리기**: `news.html`의 `<li class="post">` 하나를 복사해 고정 글 바로 아래에 붙이고, `id`(n6, n7 …), `data-cat`(notice=공지, news=뉴스), 날짜(`<time datetime="2026-12-05">2026.12.05</time>`), 제목, 본문을 바꿉니다. `aria-controls`와 본문의 `id`(n6-body)도 함께 바꿉니다. 영어·중국어는 `js/i18n.js`에 `n6.t`, `n6.p1` 같은 키로 넣습니다. 맨 위에 붙박으려면 `class="post is-pinned"`로 씁니다. `news.html#n6`처럼 주소 끝에 글 번호를 붙이면 그 글이 펼쳐진 채로 열리고, 글을 펼치면 주소창도 그 주소로 바뀌어 그대로 복사해 보낼 수 있습니다. 지금 있는 5개 글은 홈페이지에서 실제로 바뀐 내용으로 쓴 첫 글입니다.
 - **문의 양식**: `js/contact.js`에 이메일이 없으면 보내기를 눌러도 "온라인 문의 접수는 준비 중입니다." 안내만 뜹니다. 이메일을 적으면 별표 칸(이름, 전화번호, 문의 분야)을 확인한 뒤, 적은 내용이 담긴 메일 창을 엽니다. 서버로 바로 보내는 기능은 없습니다.
 - **회사 정보**: 연혁, 인원, 인증, 엘리트의 정식 명칭 같은 사실은 넣지 않았습니다. 사명·비전·가치 문구와 솔루션별 설명 3줄은 초안이라 확인이 필요합니다.
 

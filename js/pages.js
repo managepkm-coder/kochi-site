@@ -1,4 +1,4 @@
-/* KOCHI — 자료실(support.html)과 문의하기(contact.html) 전용 스크립트
+/* KOCHI — 자료실(support.html)·문의하기(contact.html)·뉴스·공지(news.html) 전용 스크립트
    main.js 가 먼저 읽혀 있어야 합니다 (window.KOCHI). 해당 요소가 없는 페이지에서는 건너뜁니다. */
 (() => {
   'use strict';
@@ -103,5 +103,64 @@
       location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\r\n'))}`;
       tip(send, t('ct.opened'));
     });
+  })();
+
+  /* ---------------------------------------------------------
+     뉴스·공지: 분류·검색, 제목을 누르면 본문이 펼쳐짐
+     news.html#n3 처럼 글 id 를 주소에 붙이면 그 글을 펼친 채로 엽니다.
+  --------------------------------------------------------- */
+  (() => {
+    const list = $('#postList');
+    if (!list) return;
+    const posts = $$('.post', list);
+    const chips = $$('[data-news]');
+    const input = $('#newsQ');
+    const empty = $('#newsEmpty');
+    let cat = 'all';
+
+    const setOpen = (post, open) => {
+      $('.post-toggle', post).setAttribute('aria-expanded', String(open));
+      $('.post-body', post).hidden = !open;
+      post.classList.toggle('is-open', open);
+    };
+    posts.forEach((p) => $('.post-toggle', p).addEventListener('click', () => {
+      const open = !p.classList.contains('is-open');
+      setOpen(p, open);
+      history.replaceState(null, '', open ? `#${p.id}` : location.pathname + location.search); // 열린 글의 주소를 그대로 복사해 보낼 수 있게
+    }));
+
+    const apply = () => {
+      const q = input.value.trim().toLowerCase();
+      let n = 0;
+      posts.forEach((p) => {
+        const on = (cat === 'all' || p.dataset.cat === cat) && (!q || p.textContent.toLowerCase().includes(q));
+        p.hidden = !on;
+        if (on) n += 1;
+      });
+      empty.hidden = n > 0;
+    };
+    const pick = (next) => {
+      cat = next;
+      chips.forEach((c) => {
+        const on = c.dataset.news === next;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', String(on));
+      });
+      apply();
+    };
+    chips.forEach((c) => c.addEventListener('click', () => pick(c.dataset.news)));
+    input.addEventListener('input', apply);
+    document.addEventListener('kochi:lang', apply);
+    if (chips.some((c) => c.dataset.news === params.get('cat'))) pick(params.get('cat'));
+
+    const openFromHash = () => {
+      const p = posts.find((x) => `#${x.id}` === location.hash);
+      if (!p) return;
+      if (p.hidden) { input.value = ''; pick('all'); }
+      setOpen(p, true);
+      p.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    openFromHash();
+    addEventListener('hashchange', openFromHash);
   })();
 })();
